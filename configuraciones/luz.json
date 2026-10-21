@@ -1,0 +1,8 @@
+{
+  "tipo_payload": "orden_luz",
+  "payload_bytes": null,
+  "dispositivo": "luces_zona_A",
+  "mensajes": 4,
+  "frecuencia": 1,
+  "semilla": 14
+}

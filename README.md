@@ -1,101 +1,86 @@
-# Simulador MQTT con SimPy
+# Simulación de mensajes MQTT con Home I/O
 
-**Sistemas de Tiempo Real — Trabajo Final Integrador**
+Sistemas de Tiempo Real · Ingeniería en Computación · Grupo 6
 
-## Requisitos
+Python y SimPy simulan la generación de mensajes, dos enlaces y un broker.
+El receptor puede ejecutarse en Python o aplicar órdenes de luz en Home I/O.
+Estudiamos latencia, jitter, throughput y descarte al variar payload y frecuencia.
+**No hay tráfico MQTT real ni servicios Cloud contratados.**
 
-- Python 3.10 o superior — verificar con `python3 --version`
-- SimPy 4.1.2
+## Instalación y uso
 
-## Instalación
+Se necesita Python 3.10 o superior y acceso a Internet para instalar dependencias.
+Desde PowerShell, en la raíz del proyecto:
 
-```bash
-# 1. Crear el entorno virtual dentro de mqtt-sim/
-python3 -m venv .venv
-
-# 2. Activar el entorno
-source .venv/bin/activate          # macOS / Linux
-# .venv\Scripts\activate           # Windows
-
-# 3. Instalar la dependencia
-pip install -r codigo/requirements.txt
+```powershell
+.\01_INSTALAR.bat
+.\03_PROBAR.bat
+.\02_EJECUTAR.bat
 ```
 
-## Uso
+La instalación crea `.venv` en cada PC; no hace falta activarlo. Los scripts
+admiten rutas con espacios. No compartir entornos Python entre equipos.
+Si no se encuentra Python, instalarlo o indicar su ejecutable con
+`$env:MQTT_PYTHON = 'C:\ruta\python.exe'` antes de ejecutar el instalador.
 
-Todos los comandos se ejecutan desde la carpeta `mqtt-sim/` con el entorno activado.
+### Caso personalizado
 
-### Correr la demostración (5 casos)
-
-```bash
-python codigo/demo.py
+```powershell
+.\.venv\Scripts\python.exe codigo/simulacion.py --payload 1024 --frecuencia 5 --mensajes 100
+.\.venv\Scripts\python.exe codigo/simulacion.py --config configuraciones/base.json --frecuencia 4
 ```
 
-Ejecuta los cinco escenarios con 100 mensajes cada uno y guarda los resultados en `resultados/`.
+### Órdenes de luz sin Home I/O
 
-### Ejecutar los tests
-
-```bash
-python codigo/pruebas.py -v
+```powershell
+.\.venv\Scripts\python.exe codigo/integracion.py --config configuraciones/luz.json
 ```
 
-Deben pasar los 5 tests. Si alguno falla, el modelo tiene un error.
+Genera cuatro órdenes: encender, apagar, encender y apagar. El receptor Python
+permite comprobar contenido y estado sin abrir Home I/O.
 
-### Probar un caso personalizado
+### Conexión con Home I/O
 
-```bash
-python codigo/simulacion.py --payload 1024 --frecuencia 5 --mensajes 100 --cola 10
+Abrir Home I/O y poner las luces de zona A en modo **External** (azul).
+Preparar las dependencias opcionales y el archivo local según
+[la guía de integración](docs/HOME_IO.md). Luego ejecutar:
+
+```powershell
+.\04_PROBAR_HOMEIO.bat
 ```
 
-| Argumento | Descripción | Ejemplo |
-|---|---|---|
-| `--payload` | Tamaño útil del mensaje en bytes | `131072` (128 KiB) |
-| `--frecuencia` | Mensajes generados por segundo | `50` |
-| `--mensajes` | Cantidad total de mensajes | `100` |
-| `--cola` | Tamaño del buffer en cada recurso | `0` (sin espera) |
-| `--sin-jitter` | Desactiva la variación aleatoria de propagación | — |
+## Resultados y documentación
 
-Los resultados quedan en `resultados/otro_caso/`.
+Las ejecuciones se guardan en `resultados/ejecuciones/`, con configuración,
+mensajes, eventos y métricas. La demo agrega una comparación CSV, JSON y SVG.
+Cada ejecución tiene su propia carpeta; `--salida` rechaza destinos existentes.
+`resultados/referencia/` conserva los resúmenes originales usados en las pruebas.
 
+- [Modelo, parámetros, métricas y reproducción](docs/MODELO.md).
+- [Instalación del SDK, sincronización y evidencia de Home I/O](docs/HOME_IO.md).
 
-## Cinco escenarios de la demo
+## Estructura
 
-| Caso | Payload | Frecuencia | Resultado destacado |
-|---|---|---|---|
-| `base_2B_1msg` | 2 B | 1 msg/s | Caso base del TP anterior |
-| `base_3B_10msg` | 3 B | 10 msg/s | Otro caso base, sin descarte |
-| `medio_1KiB_10msg` | 1 KiB | 10 msg/s | Latencia mayor |
-| `alto_128KiB_10msg` | 128 KiB | 10 msg/s | Latencia media ~ 536 ms (supera deadline de 250 ms) |
-| `estres_128KiB_50msg` | 128 KiB | 50 msg/s | 71 % de descarte por buffer lleno |
-
-
-## Métricas calculadas
-
-| Métrica | Descripción |
-|---|---|
-| **Latencia media** | Promedio de `(t_llegada − t_generación)` en ms, solo sobre mensajes recibidos |
-| **Latencia máxima** | Peor caso registrado |
-| **Jitter** | Desviación estándar de las latencias (ms) |
-| **Throughput útil** | `recibidos × payload_bytes / 1024 / duración_total` en KiB/s |
-| **Tasa de descarte** | `descartados / generados × 100` en % |
-| **Tardíos** | % de mensajes recibidos que superaron el deadline de 250 ms |
-
-
-## Estructura del repositorio
-
+```text
+codigo/           Simulador, receptores, instalación y pruebas
+configuraciones/  Ejemplos de red, orden de luz y SDK
+docs/             Modelo e integración
+resultados/       Referencia y ejecuciones
+01_...04_*.bat     Comandos de instalación, prueba y ejecución
 ```
-mqtt-sim/
-├── codigo/
-│   ├── simulacion.py      
-│   ├── calculos.py        
-│   ├── demo.py           
-│   ├── pruebas.py        
-│   └── requirements.txt   
-├── resultados/
-│   ├── comparacion.csv    
-│   ├── comparacion.json   
-│   ├── comparacion.png    
-│   └── detalle/          
-├
-└── README.md  
+
+`.venv/` y `.local/` son privados de cada PC. Git excluye entornos, cachés,
+binarios del SDK, configuración local y ejecuciones generadas.
+
+## Verificación
+
+`03_PROBAR.bat` ejecuta 20 pruebas, incluida la regresión de los cinco escenarios
+originales. La prueba adicional de instalación usa entornos temporales reales:
+
+```powershell
+python codigo/pruebas_instalacion.py -v
 ```
+
+En Linux/macOS, sólo para simulación: `python3 codigo/instalar.py`,
+`.venv/bin/python codigo/pruebas.py -v` y `.venv/bin/python codigo/demo.py`.
+La integración Home I/O se comprobó en Windows.

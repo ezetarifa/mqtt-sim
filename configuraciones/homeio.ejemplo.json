@@ -1,0 +1,7 @@
+{
+  "dll": "COMPLETAR/ruta/al/SDK/EngineIO.dll",
+  "version_homeio_declarada": "COMPLETAR con la versión instalada",
+  "salidas": {
+    "luces_zona_A": 0
+  }
+}

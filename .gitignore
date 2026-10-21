@@ -3,3 +3,9 @@ entorno_python/
 __pycache__/
 *.pyc
 .DS_Store
+.venv.respaldo-*/
+resultados/ejecuciones/
+.local/
+.env
+.env.*
+!.env.example

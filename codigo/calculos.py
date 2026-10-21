@@ -1,7 +1,7 @@
 """Cálculo del tamaño de un PUBLISH MQTT 3.1.1 con QoS 0."""
 
 def bytes_remaining_length(valor):
-    if not isinstance(valor, int) or not 0 <= valor <= 268435455:
+    if type(valor) is not int or not 0 <= valor <= 268435455:
         raise ValueError("Remaining Length fuera de rango")
     cantidad = 1
     while valor >= 128:
@@ -11,8 +11,10 @@ def bytes_remaining_length(valor):
 
 
 def tamanio_publish(payload_bytes, tema):
-    if not isinstance(payload_bytes, int) or payload_bytes < 0:
+    if type(payload_bytes) is not int or payload_bytes < 0:
         raise ValueError("El payload debe ser un entero no negativo")
+    if not isinstance(tema, str):
+        raise ValueError("El tema debe ser texto UTF-8")
     tema_utf8 = tema.encode("utf-8")
     if not tema_utf8 or len(tema_utf8) > 65535 or any(c in tema for c in ("+", "#", "\0")):
         raise ValueError("Tema PUBLISH no admitido por este módulo")

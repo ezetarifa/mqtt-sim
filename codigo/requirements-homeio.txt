@@ -1,0 +1,5 @@
+-r requirements.txt
+pythonnet==3.2.1
+clr-loader==0.3.1
+cffi==2.1.1
+pycparser==3.11

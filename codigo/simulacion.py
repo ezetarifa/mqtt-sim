@@ -2,18 +2,21 @@
 import argparse
 import csv
 import json
+import math
 import random
 import statistics
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import simpy
 from calculos import tamanio_publish
+from domotica import OrdenLuz, ReceptorPrueba
+from salidas import crear_destino, guardar_manifiesto
 
 
 @dataclass(frozen=True)
 class Configuracion:
-    payload_bytes: int = 2
+    payload_bytes: int | None = 2
     frecuencia: float = 1
     mensajes: int = 100
     subida_bps: float = 10_000_000
@@ -25,25 +28,43 @@ class Configuracion:
     plazo_s: float = 0.250
     semilla: int = 14
     tema: str = 'hogar/orden'
+    tipo_payload: str = 'sintetico'
+    dispositivo: str = 'luces_zona_A'
 
     def validar(self):
+        for nombre in ('frecuencia', 'subida_bps', 'bajada_bps', 'propagacion_por_trayecto_s',
+                       'jitter_por_trayecto_s', 'broker_s', 'plazo_s'):
+            valor = getattr(self, nombre)
+            if type(valor) not in (int, float) or not math.isfinite(valor):
+                raise ValueError(f'{nombre} debe ser un número finito')
         if self.frecuencia <= 0 or self.subida_bps <= 0 or self.bajada_bps <= 0:
             raise ValueError('Frecuencia y capacidades deben ser positivas')
-        if not isinstance(self.mensajes, int) or self.mensajes < 1:
+        if type(self.mensajes) is not int or self.mensajes < 1:
             raise ValueError('Se necesita al menos un mensaje')
-        if not isinstance(self.cola_maxima, int) or self.cola_maxima < 0:
+        if type(self.cola_maxima) is not int or self.cola_maxima < 0:
             raise ValueError('La cola debe ser un entero no negativo')
         if min(self.propagacion_por_trayecto_s, self.jitter_por_trayecto_s, self.broker_s, self.plazo_s) < 0:
             raise ValueError('Los tiempos no pueden ser negativos')
         if self.jitter_por_trayecto_s > self.propagacion_por_trayecto_s:
             raise ValueError('El jitter no puede generar propagación negativa')
-        tamanio_publish(self.payload_bytes, self.tema)
+        if type(self.semilla) is not int:
+            raise ValueError('La semilla debe ser un entero')
+        if self.tipo_payload == 'sintetico':
+            tamanio_publish(self.payload_bytes, self.tema)
+        elif self.tipo_payload == 'orden_luz':
+            if self.payload_bytes is not None:
+                raise ValueError('En orden_luz el tamaño se calcula del contenido: payload_bytes debe ser null')
+            for estado in (True, False):
+                tamanio_publish(len(OrdenLuz(self.dispositivo, estado).codificar()), self.tema)
+        else:
+            raise ValueError('tipo_payload debe ser sintetico u orden_luz')
 
 
 class Mockup:
-    def __init__(self, config):
+    def __init__(self, config, receptor=None):
         config.validar()
         self.config = config
+        self.receptor = receptor if receptor is not None else ReceptorPrueba()
         self.env = simpy.Environment()
         self.recursos = {nombre: simpy.Resource(self.env, capacity=1)
                          for nombre in ('subida', 'broker', 'bajada')}
@@ -81,12 +102,17 @@ class Mockup:
 
     def mensaje(self, identificador):
         c = self.config
-        fila = {'id': identificador, 'payload_bytes': c.payload_bytes,
-                'paquete_mqtt_bytes': tamanio_publish(c.payload_bytes, c.tema),
+        payload = (OrdenLuz(c.dispositivo, identificador % 2 == 0).codificar()
+                   if c.tipo_payload == 'orden_luz' else None)
+        cantidad_bytes = len(payload) if payload is not None else c.payload_bytes
+        fila = {'id': identificador, 'payload_bytes': cantidad_bytes,
+                'paquete_mqtt_bytes': tamanio_publish(cantidad_bytes, c.tema),
                 'generacion_s': self.env.now, 'final_s': '',
                 'estado': 'en transito', 'descarte_en': '',
                 'espera_subida_s': 0.0, 'espera_broker_s': 0.0, 'espera_bajada_s': 0.0,
                 'latencia_ms': '', 'fuera_de_plazo': ''}
+        if payload is not None:
+            fila['payload_utf8'] = payload.decode('utf-8')
         self.registros.append(fila)
         self.evento(fila, 'generado')
         bits = fila['paquete_mqtt_bytes'] * 8
@@ -102,12 +128,12 @@ class Mockup:
         if not ok:
             return
         yield self.env.timeout(self.propagaciones[identificador][1])
-        # Receptor provisional. El adaptador real de Home I/O corresponde al 28/10.
         fila['final_s'] = self.env.now
         fila['estado'] = 'recibido en receptor provisional'
         fila['latencia_ms'] = 1000 * (self.env.now - fila['generacion_s'])
         fila['fuera_de_plazo'] = (self.env.now - fila['generacion_s']) > c.plazo_s
         self.evento(fila, 'recibido en receptor provisional')
+        self.receptor.recibir(fila, payload)
 
     def generar(self):
         for identificador in range(self.config.mensajes):
@@ -127,7 +153,7 @@ class Mockup:
              'latencia_media_ms': statistics.mean(latencias) if latencias else None,
              'jitter_desviacion_ms': statistics.pstdev(latencias) if latencias else None,
              'latencia_maxima_ms': max(latencias) if latencias else None,
-             'throughput_util_KiB_s': len(recibidos) * self.config.payload_bytes / 1024 / self.env.now if self.env.now else 0,
+             'throughput_util_KiB_s': sum(r['payload_bytes'] for r in recibidos) / 1024 / self.env.now if self.env.now else 0,
              'tasa_descarte_pct': 100 * descartados / self.config.mensajes,
              'tardios_entre_recibidos_pct': 100 * sum(r['fuera_de_plazo'] for r in recibidos) / len(recibidos) if recibidos else None,
              'duracion_total_s': self.env.now, **{'cola_maxima_' + k: v for k, v in self.maximos.items()}}
@@ -137,7 +163,7 @@ class Mockup:
 
 def guardar(resultado, carpeta):
     carpeta = Path(carpeta)
-    carpeta.mkdir(parents=True, exist_ok=True)
+    carpeta.mkdir(parents=True, exist_ok=False)
     for clave in ('mensajes', 'eventos'):
         filas = resultado[clave]
         with (carpeta / (clave + '.csv')).open('w', encoding='utf-8', newline='') as f:
@@ -148,22 +174,59 @@ def guardar(resultado, carpeta):
         {k: resultado[k] for k in ('configuracion', 'resumen')}, indent=2, ensure_ascii=False), encoding='utf-8')
 
 
+def argumentos_configuracion(parser):
+    parser.add_argument('--config', type=Path, help='JSON con campos de Configuracion')
+    campos = {'payload': ('payload_bytes', int), 'frecuencia': ('frecuencia', float),
+              'mensajes': ('mensajes', int), 'cola': ('cola_maxima', int),
+              'subida-bps': ('subida_bps', float), 'bajada-bps': ('bajada_bps', float),
+              'propagacion-s': ('propagacion_por_trayecto_s', float),
+              'jitter-s': ('jitter_por_trayecto_s', float), 'broker-s': ('broker_s', float),
+              'plazo-s': ('plazo_s', float), 'semilla': ('semilla', int), 'tema': ('tema', str),
+              'tipo-payload': ('tipo_payload', str), 'dispositivo': ('dispositivo', str)}
+    for opcion, (campo, tipo) in campos.items():
+        parser.add_argument('--' + opcion, dest=campo, type=tipo, default=None)
+    parser.add_argument('--sin-jitter', action='store_true')
+    parser.add_argument('--salida', type=Path, help='Carpeta nueva; rechaza una existente')
+
+
+def configurar(args):
+    valores = {}
+    if args.config:
+        valores = json.loads(args.config.read_text(encoding='utf-8'))
+        if not isinstance(valores, dict):
+            raise ValueError('La configuración debe ser un objeto JSON')
+        desconocidos = valores.keys() - Configuracion.__dataclass_fields__.keys()
+        if desconocidos:
+            raise ValueError('Campos desconocidos: ' + ', '.join(sorted(desconocidos)))
+    for campo in Configuracion.__dataclass_fields__:
+        valor = getattr(args, campo)
+        if valor is not None:
+            valores[campo] = valor
+    if args.sin_jitter:
+        valores['jitter_por_trayecto_s'] = 0
+    if valores.get('tipo_payload') == 'orden_luz':
+        if valores.get('payload_bytes') is not None:
+            raise ValueError('No indicar payload_bytes/--payload con orden_luz; se calcula del JSON UTF-8')
+        valores['payload_bytes'] = None
+    config = Configuracion(**valores)
+    config.validar()
+    return config
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--payload', type=int, default=2, help='Bytes del payload')
-    parser.add_argument('--frecuencia', type=float, default=1)
-    parser.add_argument('--mensajes', type=int, default=100)
-    parser.add_argument('--cola', type=int, default=10, help='Máximo de mensajes esperando en cada recurso')
-    parser.add_argument('--sin-jitter', action='store_true')
-    parser.add_argument('--salida', default=str(Path(__file__).resolve().parents[1] / 'resultados' / 'otro_caso'))
+    argumentos_configuracion(parser)
     args = parser.parse_args()
-    c = Configuracion(payload_bytes=args.payload, frecuencia=args.frecuencia,
-                      mensajes=args.mensajes, cola_maxima=args.cola)
-    if args.sin_jitter:
-        c = replace(c, jitter_por_trayecto_s=0)
-    r = Mockup(c).ejecutar()
-    guardar(r, args.salida)
+    try:
+        config = configurar(args)
+        destino = crear_destino(args.salida, 'caso')
+        r = Mockup(config).ejecutar()
+        guardar(r, destino / 'detalle')
+        guardar_manifiesto(destino, 'caso', [asdict(config)])
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     print(json.dumps(r['resumen'], indent=2, ensure_ascii=False))
+    print('Resultados:', destino)
     print('Receptor provisional: Home I/O todavía no está conectado.')
 
 

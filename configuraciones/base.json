@@ -1,0 +1,14 @@
+{
+  "payload_bytes": 2,
+  "frecuencia": 1,
+  "mensajes": 100,
+  "subida_bps": 10000000,
+  "bajada_bps": 10000000,
+  "propagacion_por_trayecto_s": 0.04,
+  "jitter_por_trayecto_s": 0.005,
+  "broker_s": 0.001,
+  "cola_maxima": 10,
+  "plazo_s": 0.25,
+  "semilla": 14,
+  "tema": "hogar/orden"
+}
