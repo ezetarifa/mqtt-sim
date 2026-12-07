@@ -15,6 +15,7 @@ Desde PowerShell, en la raíz del proyecto:
 ```powershell
 .\01_INSTALAR.bat
 .\03_PROBAR.bat
+.\07_MENU_PRUEBAS.bat
 .\02_EJECUTAR.bat
 ```
 
@@ -49,6 +50,23 @@ Preparar las dependencias opcionales y el archivo local según
 .\04_PROBAR_HOMEIO.bat
 ```
 
+### Pruebas de escenarios y límites
+
+Las suites adicionales se pueden ejecutar completas con `.\05_PROBAR_LIMITE.bat`
+y `.\06_PROBAR_ESCENARIOS.bat`. Para elegir pruebas individuales, ejecuta:
+
+```powershell
+.\07_MENU_PRUEBAS.bat
+```
+
+El menú asigna números a las pruebas de escenarios y límites. Introduce un número
+para una prueba, varios separados por comas para ejecutarlos en ese orden (por
+ejemplo `3,1,7`) o `todas` para ejecutar la lista completa. Las pruebas de
+escenarios incluyen la matriz de diapositivas, límites de tamaño y velocidad,
+y tráfico mixto de una casa domótica. Las de límites cubren protocolo MQTT,
+capacidad de enlaces/broker y sobrecarga. En total son 22 pruebas de escenarios
+y 20 pruebas de límites; la suite original de `03_PROBAR.bat` se mantiene aparte.
+
 ## Resultados y documentación
 
 Las ejecuciones se guardan en `resultados/ejecuciones/`, con configuración,
@@ -66,7 +84,7 @@ codigo/           Simulador, receptores, instalación y pruebas
 configuraciones/  Ejemplos de red, orden de luz y SDK
 docs/             Modelo e integración
 resultados/       Referencia y ejecuciones
-01_...04_*.bat     Comandos de instalación, prueba y ejecución
+01_...07_*.bat     Comandos de instalación, prueba y ejecución
 ```
 
 `.venv/` y `.local/` son privados de cada PC. Git excluye entornos, cachés,
