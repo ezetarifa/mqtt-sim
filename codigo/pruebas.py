@@ -316,7 +316,7 @@ class PruebasCasa(unittest.TestCase):
 class PruebasHerramientas(unittest.TestCase):
     def test_menu_pruebas_catalogo_y_seleccion(self):
         pruebas = menu_pruebas.catalogo()
-        self.assertEqual(len(pruebas), 19)
+        self.assertEqual(len(pruebas), 26)  # 19 de límites + 7 de linealidad
         self.assertEqual(menu_pruebas.analizar_seleccion('todas', len(pruebas)),
                          list(range(1, len(pruebas) + 1)))
         self.assertEqual(menu_pruebas.analizar_seleccion('3, 1, 7', len(pruebas)), [3, 1, 7])
