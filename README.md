@@ -50,21 +50,93 @@ Preparar las dependencias opcionales y el archivo local según
 .\04_PROBAR_HOMEIO.bat
 ```
 
-### Pruebas teóricas de límites
+## Pruebas teóricas (sin Home I/O)
 
-La suite teórica se ejecuta completa con `\.05_PROBAR_LIMITE.bat`. Para elegir
-pruebas individuales, ejecuta:
+### Límites del modelo
+
+La suite teórica se ejecuta completa con `.\05_PROBAR_LIMITE.bat`. Para elegir
+pruebas individuales, ejecutar:
 
 ```powershell
-\.07_MENU_PRUEBAS.bat
+.\07_MENU_PRUEBAS.bat
 ```
 
-El menú asigna números a las pruebas teóricas. Introduce un número para una
-prueba, varios separados por comas para ejecutarlos en ese orden (por ejemplo
-`3,1,7`) o `todas` para ejecutar la lista completa. Las pruebas cubren el
-protocolo MQTT, límites de tamaño, capacidad de enlaces/broker y sobrecarga.
+El menú asigna números a las pruebas. Introducir un número para una prueba,
+varios separados por comas para ejecutarlos en ese orden (por ejemplo `3,1,7`)
+o `todas` para la lista completa. Son 20 pruebas de límites (protocolo MQTT,
+tamaños, capacidad de enlaces/broker y sobrecarga) y 7 de linealidad.
+`python codigo/pruebas_limite.py --barrido` imprime la tabla frecuencia vs. descarte.
 
-Son 20 pruebas teóricas; no generan órdenes físicas hacia Home I/O.
+### Frecuencia máxima según el tamaño (inciso 2.3, tabla)
+
+```powershell
+.\06_FRECUENCIA_MAXIMA.bat
+.\06_FRECUENCIA_MAXIMA.bat --cola 0 --sin-jitter
+```
+
+Para cada tamaño de payload (2 B a 1 MiB) busca por bisección la mayor
+frecuencia con 100 % de entrega (0 descartes) y la compara con la capacidad
+teórica `min(1/broker_s, C/(8·S))`. Hasta ~1,2 KB de paquete limita el broker
+(1000 msg/s); por encima limita el enlace y el intervalo mínimo crece
+linealmente con el tamaño. Guarda `frecuencia_maxima.csv` y `.json` en
+`resultados/ejecuciones/frecuencia-maxima-*`. Pruebas unitarias:
+`python codigo/pruebas_frecuencia_maxima.py -v`.
+
+## Pruebas prácticas en Home I/O
+
+Requisitos comunes: `.venv` instalado, `.local/homeio.json` configurado,
+Home I/O abierto en la misma sesión de Windows y los dispositivos de la
+zona A en modo **External**. Cada prueba reproduce en tiempo real (1 s virtual =
+1 s real) las entregas calculadas por SimPy y aplica las órdenes con el SDK.
+
+| Script | Inciso | Dispositivo | Qué varía | Duración aprox. |
+| --- | --- | --- | --- | --- |
+| `04_PROBAR_HOMEIO.bat` | demo | Luces zona A | 4 órdenes alternadas | 5 s |
+| `08_PROBAR_SATURACION_HOMEIO.ps1` | 2.1 Saturación | Luces zona A | Frecuencia 1 a 10 000 msg/s | 10 s por escalón |
+| `07_PROBAR_PAYLOAD_HOMEIO.BAT` | 2.2 Payload | Persianas zona A | Tamaño 2 B a 1 MiB a 10 msg/s | 5 s por escalón |
+| `09_PROBAR_LINEALIDAD_HOMEIO.BAT` | 2.3 Linealidad | Luces zona A | Tamaño 64 KiB a 1 MiB a f máx. y x1,5 | ~6 s por fase |
+
+```powershell
+.\04_PROBAR_HOMEIO.bat
+powershell -ExecutionPolicy Bypass -File .\08_PROBAR_SATURACION_HOMEIO.ps1
+.\07_PROBAR_PAYLOAD_HOMEIO.BAT
+.\09_PROBAR_LINEALIDAD_HOMEIO.BAT
+```
+
+### 2.1 Saturación por frecuencia (`08`)
+
+Órdenes de luz reales (44/45 B de payload, 59/60 B de paquete MQTT) con la
+configuración base: cola 10 y jitter ±5 ms. Cada escalón dura 10 s (mínimo 20
+mensajes). Las pérdidas se calculan como generados − órdenes aplicadas en
+Home I/O: incluyen los descartes de la red simulada y las órdenes no aplicadas
+porque la reproducción se abortó por atraso (más de 2000 ms). Los resultados se
+leen aunque la sesión termine con error. El barrido termina al llegar al 50 %
+de pérdidas y guarda `resumen_saturacion.csv`.
+
+Qué se ve: a frecuencias bajas la luz alterna encendido/apagado con cada orden;
+por encima de ~10 msg/s el parpadeo es demasiado rápido para el ojo y la
+saturación se lee en la consola y en el CSV. La cola 10 con jitter evita que
+las pérdidas queden alineadas con el patrón encender/apagar.
+
+### 2.2 Tamaño de payload (`07`)
+
+Barrido de tamaño a 10 msg/s sobre las persianas de la zona A (subir/bajar).
+El tamaño es **declarado**: la red simula S bytes y a Home I/O le llega la
+orden JSON real (~48 B). Termina al superar el 50 % de rechazo.
+
+### 2.3 Linealidad peso-frecuencia (`09`)
+
+Para cada tamaño calcula la frecuencia máxima teórica con 100 % de entrega y
+reproduce dos fases: **100 %** (f × 0,999, llegan y se aplican todas las órdenes)
+y **sobrecarga** (f × 1,5, se pierde ~1 de cada 3). Usa cola 1 y sin jitter para
+que el corte coincida con la teoría aun con pocos mensajes. Con mensajes
+grandes (1-5 msg/s) cada orden perdida se ve como un cambio de luz que no
+ocurre. Cuenta recibidos, órdenes aplicadas y abortos, y guarda
+`resumen_linealidad.csv` en `resultados/ejecuciones/linealidad-homeio-*`.
+
+Para ensayar `08` o `09` sin Home I/O, cambiar al principio del archivo
+`$receptor = "prueba"` (08) o `$Receptor = "prueba"` (09): se ejecuta el mismo
+flujo y los mismos tiempos con el receptor Python.
 
 ## Resultados y documentación
 
@@ -83,7 +155,7 @@ codigo/           Simulador, receptores, instalación y pruebas
 configuraciones/  Ejemplos de red, orden de luz y SDK
 docs/             Modelo e integración
 resultados/       Referencia y ejecuciones
-01_...05_*.bat     Comandos de instalación, prueba y ejecución
+01_...09_*          Comandos de instalación, prueba, ejecución y pruebas en Home I/O
 ```
 
 `.venv/` y `.local/` son privados de cada PC. Git excluye entornos, cachés,
