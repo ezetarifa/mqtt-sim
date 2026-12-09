@@ -57,18 +57,6 @@ class AdaptadorHomeIO:
         self.memoria.Update()
         return list(salidas)
 
-    def aplicar_luces_zona(self, estado, prefijo='A - '):
-        if type(estado) is not bool:
-            raise ValueError('El estado debe ser booleano')
-        salidas = {nombre: salida for nombre, salida in self.salidas_zona(prefijo).items()
-                   if 'light' in nombre.lower()}
-        if not salidas:
-            raise ValueError(f"El SDK no identifica luces de zona {prefijo.strip()}")
-        for salida in salidas.values():
-            salida.Value = estado
-        self.memoria.Update()
-        return list(salidas)
-
     def cerrar(self):
         self.memoria.Dispose()
 
