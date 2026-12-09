@@ -14,7 +14,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from calculos import tamanio_publish  # noqa: E402
 from casa import AdaptadorCasa, cargar_dispositivos, simular  # noqa: E402
 from domotica import OrdenLuz, ReceptorPrueba  # noqa: E402
-from experimentos_finales import medir  # noqa: E402
 from homeio import AdaptadorHomeIO  # noqa: E402
 import menu_pruebas  # noqa: E402
 from pruebas_limite import CuelloDeBotella, ProtocoloLimite, SobrecargaExtrema  # noqa: E402, F401
@@ -315,18 +314,6 @@ class PruebasCasa(unittest.TestCase):
 
 
 class PruebasHerramientas(unittest.TestCase):
-    def test_experimentos_medir_metricas(self):
-        resultado = Mockup(Configuracion(payload_bytes=1024, frecuencia=10, mensajes=20,
-                                         jitter_por_trayecto_s=0)).ejecutar()
-        m = medir(resultado['mensajes'])
-        self.assertEqual(m['generados'], 20)
-        self.assertEqual(m['recibidos'], 20)
-        self.assertEqual(m['descartados'], 0)
-        self.assertEqual(m['descarte_pct'], 0)
-        self.assertAlmostEqual(m['latencia_media_ms'], m['p95_ms'])
-        self.assertAlmostEqual(m['jitter_ms'], 0)
-        self.assertGreater(m['throughput_KiB_s'], 0)
-
     def test_menu_pruebas_catalogo_y_seleccion(self):
         pruebas = menu_pruebas.catalogo()
         self.assertEqual(len(pruebas), 19)

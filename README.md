@@ -28,12 +28,7 @@ Límites del modelo
 La suite teórica se ejecuta completa con .\05_PROBAR_LIMITE.bat. Para elegir pruebas individuales, ejecutar:
 
 .\07_MENU_PRUEBAS.bat
-El menú asigna números a las pruebas. Introducir un número para una prueba, varios separados por comas para ejecutarlos en ese orden (por ejemplo 3,1,7) o todas para la lista completa. Son 20 pruebas de límites (protocolo MQTT, tamaños, capacidad de enlaces/broker y sobrecarga) y 7 de linealidad. python codigo/pruebas_limite.py --barrido imprime la tabla frecuencia vs. descarte.
-
-Frecuencia máxima según el tamaño (inciso 2.3, tabla)
-.\06_FRECUENCIA_MAXIMA.bat
-.\06_FRECUENCIA_MAXIMA.bat --cola 0 --sin-jitter
-Para cada tamaño de payload (2 B a 1 MiB) busca por bisección la mayor frecuencia con 100 % de entrega (0 descartes) y la compara con la capacidad teórica min(1/broker_s, C/(8·S)). Hasta ~1,2 KB de paquete limita el broker (1000 msg/s); por encima limita el enlace y el intervalo mínimo crece linealmente con el tamaño. Guarda frecuencia_maxima.csv y .json en resultados/ejecuciones/frecuencia-maxima-*. Pruebas unitarias: python codigo/pruebas_frecuencia_maxima.py -v.
+El menú asigna números a las pruebas. Introducir un número para una prueba, varios separados por comas para ejecutarlos en ese orden (por ejemplo 3,1,7) o todas para la lista completa. Son 19 pruebas de límites (protocolo MQTT, capacidad de enlaces/broker y sobrecarga). python codigo/pruebas_limite.py --barrido imprime la tabla frecuencia vs. descarte.
 
 Pruebas prácticas en Home I/O
 Requisitos comunes: .venv instalado, .local/homeio.json configurado, Home I/O abierto en la misma sesión de Windows y los dispositivos de la zona A en modo External. Cada prueba reproduce en tiempo real (1 s virtual = 1 s real) las entregas calculadas por SimPy y aplica las órdenes con el SDK.
@@ -61,7 +56,7 @@ Barrido de tamaño a 10 msg/s sobre las persianas de la zona A (subir/bajar). El
 Para cada tamaño calcula la frecuencia máxima teórica con 100 % de entrega y reproduce dos fases: 100 % (f × 0,999, llegan y se aplican todas las órdenes) y sobrecarga (f × 1,5, se pierde ~1 de cada 3). Usa cola 1 y sin jitter para que el corte coincida con la teoría aun con pocos mensajes. Con mensajes grandes (1-5 msg/s) cada orden perdida se ve como un cambio de luz que no ocurre. Cuenta recibidos, órdenes aplicadas y abortos, y guarda resumen_linealidad.csv en resultados/ejecuciones/linealidad-homeio-*.
 
 2.4 Domótica completa (10)
-Escena "llegué a casa": se activa toda la casa en el mismo instante, con una orden por actuador real de Home I/O. Son 52 dispositivos: 25 luces, 13 persianas, 12 calefactores, garaje y portón (configuraciones/casa_dispositivos.json). Todo lo que viaja por la red simulada es una orden a un dispositivo de la casa (codigo/casa.py, pruebas en codigo/pruebas_casa.py).
+Escena "llegué a casa": se activa toda la casa en el mismo instante, con una orden por actuador real de Home I/O. Son 52 dispositivos: 25 luces, 13 persianas, 12 calefactores, garaje y portón (configuraciones/casa_dispositivos.json). Todo lo que viaja por la red simulada es una orden a un dispositivo de la casa (codigo/casa.py, pruebas en codigo/pruebas.py).
 
 Pasan Cola + 1 órdenes (1 en servicio + la cola en espera) y el resto se pierde. Con $Cola = 25 (valor del BAT) se activan 26 dispositivos (con 44 identificados: 26 activados y 18 sin activar); con 10 (configuración base) sólo 11 dispositivos; con 51 o más, todos. El orden de emisión se mezcla con la semilla, así que lo que queda sin activar está repartido por la casa. Al final se imprime el estado pedido contra el aplicado.
 
@@ -80,10 +75,11 @@ configuraciones/  Ejemplos de red, orden de luz y SDK
 docs/             Modelo e integración
 resultados/       Referencia y ejecuciones
 01_...10_*        Comandos de instalación, prueba, ejecución y pruebas en Home I/O
+graficar_07..10*  Gráficos y tablas de resultados en Home I/O (requieren matplotlib)
 .venv/ y .local/ son privados de cada PC. Git excluye entornos, cachés, binarios del SDK, configuración local y ejecuciones generadas.
 
 Verificación
-03_PROBAR.bat ejecuta la suite general de integración. La prueba adicional de instalación usa entornos temporales reales:
+03_PROBAR.bat ejecuta la suite unificada (41 pruebas: núcleo, límites, integración Home I/O, domótica completa y menú). La prueba adicional de instalación usa entornos temporales reales:
 
 python codigo/pruebas_instalacion.py -v
 En Linux/macOS, sólo para simulación: python3 codigo/instalar.py, .venv/bin/python codigo/pruebas.py -v y .venv/bin/python codigo/demo.py. La integración Home I/O se comprobó en Windows.
