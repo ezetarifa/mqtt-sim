@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title 07 - Prueba de Saturacion por Payload en Home I/O
+title 07 - Prueba de Saturacion por Payload (Persiana Zona A)
 set "RAIZ_BAT=%~dp0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$m = '#PS_' + 'START'; $c = Get-Content -LiteralPath '%~f0' -Raw -Encoding UTF8; Invoke-Expression $c.Substring($c.IndexOf($m))"
 echo.
@@ -23,13 +23,8 @@ if (-not (Test-Path $sdkConfig)) {
     exit 1
 }
 
-# Dispositivo objetivo en Zona A (Living / Sala de estar).
-# Si integracion.py solo reconoce luces, cambiar a "luces_zona_A".
-$dispositivoObjetivo = "persianas_zona_A"
-
-# Parametros fijos del barrido por tamano
-$frecuenciaFija = 10   # msg/s (sobre 10 Mbps, el enlace satura cerca de 128 KiB)
-$mensajesPorPaso = 50  # 5 segundos de reproduccion por escalon
+$frecuenciaFija = 10   # msg/s (en 10 Mbps satura alrededor de 128 KiB)
+$mensajesPorPaso = 50  # 5 segundos por escalon
 
 $escalones = @(
     @{ Bytes = 2;       Clase = "Base";  Nombre = "01_minimo_2B" },
@@ -50,7 +45,7 @@ $carpetaBase = Join-Path $raiz "resultados\ejecuciones\saturacion-payload-homeio
 New-Item -ItemType Directory -Force -Path $carpetaBase | Out-Null
 
 Write-Host "Iniciando barrido REAL por TAMANO DE PAYLOAD en Home I/O..." -ForegroundColor Cyan
-Write-Host "Zona: A (Living) | Dispositivo: $dispositivoObjetivo | Frecuencia: $frecuenciaFija msg/s" -ForegroundColor Gray
+Write-Host "Zona: A (Living) | Actuador: Persianas | Frecuencia fija: $frecuenciaFija msg/s" -ForegroundColor Gray
 
 foreach ($paso in $escalones) {
     $bytes = $paso.Bytes
@@ -63,9 +58,9 @@ foreach ($paso in $escalones) {
         --receptor homeio `
         --reloj real `
         --sdk-config $sdkConfig `
+        --tipo-payload orden_persiana `
+        --dispositivo persianas_zona_A `
         --payload $bytes `
-        --tipo-payload sintetico `
-        --dispositivo $dispositivoObjetivo `
         --frecuencia $frecuenciaFija `
         --mensajes $mensajesPorPaso `
         --tolerancia-atraso-ms 2000 `

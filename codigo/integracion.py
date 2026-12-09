@@ -1,4 +1,4 @@
-"""Orden de luz: red SimPy y receptor de prueba o reproducción hacia Home I/O."""
+"""Orden domótica: red SimPy y receptor de prueba o reproducción hacia Home I/O."""
 import argparse
 import json
 import math
@@ -23,8 +23,8 @@ def main():
     args = parser.parse_args()
     if args.receptor == 'homeio' and (args.reloj != 'real' or not args.sdk_config):
         parser.error('Home I/O requiere --reloj real y --sdk-config con la configuración local')
-    if args.tipo_payload != 'orden_luz':
-        parser.error('Este comando utiliza órdenes de luz; usar simulacion.py para estrés sintético')
+    if args.tipo_payload not in ('orden_luz', 'orden_persiana'):
+        parser.error('Este comando utiliza órdenes domóticas; usar simulacion.py para estrés sintético')
     if not math.isfinite(args.tolerancia_atraso_ms) or args.tolerancia_atraso_ms < 0:
         parser.error('La tolerancia debe ser finita y no negativa')
     try:
@@ -37,7 +37,7 @@ def main():
     prueba = ReceptorPrueba()
     resultado = Mockup(config, receptor=prueba).ejecutar()
     guardar(resultado, destino / 'detalle')
-    guardar_manifiesto(destino, 'orden_luz', [asdict(config)])
+    guardar_manifiesto(destino, args.tipo_payload, [asdict(config)])
     (destino / 'entregas_virtuales.json').write_text(
         json.dumps(prueba.entregas, indent=2, ensure_ascii=False), encoding='utf-8')
     sesion = {'receptor': args.receptor, 'reloj': args.reloj, 'escala': '1 segundo virtual = 1 segundo real',
@@ -54,7 +54,9 @@ def main():
         if args.reloj == 'real':
             if args.receptor == 'homeio':
                 adaptador, sesion['sdk'] = cargar_homeio(args.sdk_config)
-                if config.dispositivo not in adaptador.salidas:
+                if config.dispositivo == 'persianas_zona_A':
+                    adaptador._resolver_persianas('A - ')
+                elif config.dispositivo not in adaptador.salidas:
                     raise ValueError('El dispositivo solicitado no está en el mapeo del SDK')
             else:
                 adaptador = ReceptorPrueba()
@@ -73,6 +75,8 @@ def main():
     finally:
         if adaptador is not None:
             try:
+                if hasattr(adaptador, 'detener_persianas'):
+                    adaptador.detener_persianas()
                 adaptador.cerrar()
             except Exception as error:
                 sesion['error'] += f' Error al liberar SDK: {error}'

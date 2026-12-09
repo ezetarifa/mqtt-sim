@@ -19,8 +19,39 @@ class AdaptadorHomeIO:
         self.tipo_salida = tipo_salida
         self.salidas = {nombre: memoria.GetBit(direccion, tipo_salida)
                         for nombre, direccion in direcciones.items()}
+        self._persianas = None
+
+    def _resolver_persianas(self, prefijo='A - '):
+        if self._persianas is None:
+            subir, bajar = [], []
+            for nombre, salida in self.salidas_zona(prefijo).items():
+                n = nombre.lower()
+                if any(k in n for k in ('shade', 'blind', 'shutter', 'persiana', 'cortina')):
+                    if 'up' in n or 'subir' in n:
+                        subir.append(salida)
+                    elif 'down' in n or 'bajar' in n:
+                        bajar.append(salida)
+            if not subir and not bajar:
+                raise ValueError(f'El SDK no identifica persianas en zona {prefijo.strip()}')
+            self._persianas = (subir, bajar)
+        return self._persianas
+
+    def detener_persianas(self):
+        if self._persianas is not None:
+            subir, bajar = self._persianas
+            for s in subir + bajar:
+                s.Value = False
+            self.memoria.Update()
 
     def aplicar(self, orden):
+        if orden.dispositivo == 'persianas_zona_A':
+            subir, bajar = self._resolver_persianas('A - ')
+            for s in subir:
+                s.Value = (orden.estado is True)
+            for s in bajar:
+                s.Value = (orden.estado is False)
+            self.memoria.Update()
+            return
         if orden.dispositivo not in self.salidas:
             raise ValueError(f'Dispositivo no mapeado: {orden.dispositivo}')
         self.salidas[orden.dispositivo].Value = orden.estado
@@ -52,6 +83,18 @@ class AdaptadorHomeIO:
         if type(estado) is not bool:
             raise ValueError('El estado debe ser booleano')
         salidas = self.salidas_zona(prefijo)
+        for salida in salidas.values():
+            salida.Value = estado
+        self.memoria.Update()
+        return list(salidas)
+
+    def aplicar_luces_zona(self, estado, prefijo='A - '):
+        if type(estado) is not bool:
+            raise ValueError('El estado debe ser booleano')
+        salidas = {nombre: salida for nombre, salida in self.salidas_zona(prefijo).items()
+                   if 'light' in nombre.lower()}
+        if not salidas:
+            raise ValueError(f"El SDK no identifica luces de zona {prefijo.strip()}")
         for salida in salidas.values():
             salida.Value = estado
         self.memoria.Update()

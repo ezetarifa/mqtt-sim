@@ -56,8 +56,14 @@ class Configuracion:
                 raise ValueError('En orden_luz el tamaño se calcula del contenido: payload_bytes debe ser null')
             for estado in (True, False):
                 tamanio_publish(len(OrdenLuz(self.dispositivo, estado).codificar()), self.tema)
+        elif self.tipo_payload == 'orden_persiana':
+            if self.payload_bytes is not None:
+                tamanio_publish(self.payload_bytes, self.tema)
+            else:
+                for estado in (True, False):
+                    tamanio_publish(len(OrdenLuz(self.dispositivo, estado).codificar()), self.tema)
         else:
-            raise ValueError('tipo_payload debe ser sintetico u orden_luz')
+            raise ValueError('tipo_payload debe ser sintetico, orden_luz u orden_persiana')
 
 
 class Mockup:
@@ -103,8 +109,8 @@ class Mockup:
     def mensaje(self, identificador):
         c = self.config
         payload = (OrdenLuz(c.dispositivo, identificador % 2 == 0).codificar()
-                   if c.tipo_payload == 'orden_luz' else None)
-        cantidad_bytes = len(payload) if payload is not None else c.payload_bytes
+                   if c.tipo_payload in ('orden_luz', 'orden_persiana') else None)
+        cantidad_bytes = c.payload_bytes if c.payload_bytes is not None else len(payload)
         fila = {'id': identificador, 'payload_bytes': cantidad_bytes,
                 'paquete_mqtt_bytes': tamanio_publish(cantidad_bytes, c.tema),
                 'generacion_s': self.env.now, 'final_s': '',
