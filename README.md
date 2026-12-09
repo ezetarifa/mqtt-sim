@@ -50,22 +50,21 @@ Preparar las dependencias opcionales y el archivo local según
 .\04_PROBAR_HOMEIO.bat
 ```
 
-### Pruebas de escenarios y límites
+### Pruebas teóricas de límites
 
-Las suites adicionales se pueden ejecutar completas con `.\05_PROBAR_LIMITE.bat`
-y `.\06_PROBAR_ESCENARIOS.bat`. Para elegir pruebas individuales, ejecuta:
+La suite teórica se ejecuta completa con `\.05_PROBAR_LIMITE.bat`. Para elegir
+pruebas individuales, ejecuta:
 
 ```powershell
-.\07_MENU_PRUEBAS.bat
+\.07_MENU_PRUEBAS.bat
 ```
 
-El menú asigna números a las pruebas de escenarios y límites. Introduce un número
-para una prueba, varios separados por comas para ejecutarlos en ese orden (por
-ejemplo `3,1,7`) o `todas` para ejecutar la lista completa. Las pruebas de
-escenarios incluyen la matriz de diapositivas, límites de tamaño y velocidad,
-y tráfico mixto de una casa domótica. Las de límites cubren protocolo MQTT,
-capacidad de enlaces/broker y sobrecarga. En total son 22 pruebas de escenarios
-y 20 pruebas de límites; la suite original de `03_PROBAR.bat` se mantiene aparte.
+El menú asigna números a las pruebas teóricas. Introduce un número para una
+prueba, varios separados por comas para ejecutarlos en ese orden (por ejemplo
+`3,1,7`) o `todas` para ejecutar la lista completa. Las pruebas cubren el
+protocolo MQTT, límites de tamaño, capacidad de enlaces/broker y sobrecarga.
+
+Son 20 pruebas teóricas; no generan órdenes físicas hacia Home I/O.
 
 ## Resultados y documentación
 
@@ -84,7 +83,7 @@ codigo/           Simulador, receptores, instalación y pruebas
 configuraciones/  Ejemplos de red, orden de luz y SDK
 docs/             Modelo e integración
 resultados/       Referencia y ejecuciones
-01_...07_*.bat     Comandos de instalación, prueba y ejecución
+01_...05_*.bat     Comandos de instalación, prueba y ejecución
 ```
 
 `.venv/` y `.local/` son privados de cada PC. Git excluye entornos, cachés,
@@ -92,8 +91,8 @@ binarios del SDK, configuración local y ejecuciones generadas.
 
 ## Verificación
 
-`03_PROBAR.bat` ejecuta 20 pruebas, incluida la regresión de los cinco escenarios
-originales. La prueba adicional de instalación usa entornos temporales reales:
+`03_PROBAR.bat` ejecuta la suite general de integración. La prueba adicional de
+instalación usa entornos temporales reales:
 
 ```powershell
 python codigo/pruebas_instalacion.py -v

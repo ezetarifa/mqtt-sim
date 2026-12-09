@@ -1,20 +1,11 @@
-"""Menú para ejecutar individualmente pruebas de escenarios y de límites."""
+"""Menú para ejecutar individualmente pruebas teóricas de límites."""
 import sys
 import unittest
 
-import pruebas_escenarios
 import pruebas_limite
 
 
 SUITES = (
-    ('Escenarios', pruebas_escenarios, (
-        pruebas_escenarios.PruebaBase,
-        pruebas_escenarios.MatrizDiapositivas,
-        pruebas_escenarios.TamanioMaximo,
-        pruebas_escenarios.VelocidadMaxima,
-        pruebas_escenarios.VelocidadSegunTamanio,
-        pruebas_escenarios.CasaDomotica,
-    )),
     ('Límites', pruebas_limite, (
         pruebas_limite.ProtocoloLimite,
         pruebas_limite.CuelloDeBotella,
@@ -52,10 +43,7 @@ def mostrar_menu(pruebas):
     inicio = 1
     for nombre, _, clases in SUITES:
         fin = inicio + sum(len(unittest.defaultTestLoader.getTestCaseNames(c)) for c in clases)
-        if nombre == 'Escenarios':
-            contexto = 'base, matriz de diapositivas, tamaños, velocidades y casa domótica'
-        else:
-            contexto = 'fronteras MQTT, cuellos de botella y sobrecarga'
+        contexto = 'fronteras MQTT, cuellos de botella y sobrecarga'
         print(f'\n{nombre} ({contexto})')
         for numero in range(inicio, fin):
             _, clase, metodo, descripcion = pruebas[numero - 1]

@@ -16,6 +16,7 @@ class AdaptadorHomeIO:
             if type(direccion) is not int or direccion < 0:
                 raise ValueError('Cada dirección debe ser un entero no negativo')
         self.memoria = memoria
+        self.tipo_salida = tipo_salida
         self.salidas = {nombre: memoria.GetBit(direccion, tipo_salida)
                         for nombre, direccion in direcciones.items()}
 
@@ -32,6 +33,41 @@ class AdaptadorHomeIO:
         if any(not salida['nombre_sdk'].strip() for salida in identificadas.values()):
             raise ValueError('El SDK no identifica las salidas. Abrir Home I/O y ejecutar en la misma sesión de Windows')
         return identificadas
+
+    def salidas_zona(self, prefijo='A - '):
+        encontradas = {}
+        for direccion in range(4096):
+            try:
+                salida = self.memoria.GetBit(direccion, self.tipo_salida)
+                nombre = str(salida.Name or '').strip()
+                if nombre.startswith(prefijo):
+                    encontradas[nombre] = salida
+            except Exception:
+                continue
+        if not encontradas:
+            raise ValueError(f"El SDK no identifica salidas de la zona {prefijo.strip()}. Cargar la casa y abrirla en la misma sesión de Windows")
+        return encontradas
+
+    def aplicar_zona(self, estado, prefijo='A - '):
+        if type(estado) is not bool:
+            raise ValueError('El estado debe ser booleano')
+        salidas = self.salidas_zona(prefijo)
+        for salida in salidas.values():
+            salida.Value = estado
+        self.memoria.Update()
+        return list(salidas)
+
+    def aplicar_luces_zona(self, estado, prefijo='A - '):
+        if type(estado) is not bool:
+            raise ValueError('El estado debe ser booleano')
+        salidas = {nombre: salida for nombre, salida in self.salidas_zona(prefijo).items()
+                   if 'light' in nombre.lower()}
+        if not salidas:
+            raise ValueError(f"El SDK no identifica luces de zona {prefijo.strip()}")
+        for salida in salidas.values():
+            salida.Value = estado
+        self.memoria.Update()
+        return list(salidas)
 
     def cerrar(self):
         self.memoria.Dispose()
