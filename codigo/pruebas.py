@@ -1,4 +1,4 @@
-"""Verificación básica del mock-up, ejecutable con unittest."""
+"""Suite unificada de pruebas del simulador MQTT, límites, integración y domótica."""
 import unittest
 import json
 import subprocess
@@ -7,13 +7,20 @@ import tempfile
 import xml.etree.ElementTree as ET
 from dataclasses import replace
 from pathlib import Path
-from calculos import bytes_remaining_length, tamanio_publish
-from simulacion import Configuracion, Mockup, guardar
-from salidas import crear_destino
-from domotica import OrdenLuz, ReceptorPrueba
-from homeio import AdaptadorHomeIO
-from sincronizacion import reproducir
 from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from calculos import tamanio_publish  # noqa: E402
+from casa import AdaptadorCasa, cargar_dispositivos, simular  # noqa: E402
+from domotica import OrdenLuz, ReceptorPrueba  # noqa: E402
+from experimentos_finales import medir  # noqa: E402
+from homeio import AdaptadorHomeIO  # noqa: E402
+import menu_pruebas  # noqa: E402
+from pruebas_limite import CuelloDeBotella, ProtocoloLimite, SobrecargaExtrema  # noqa: E402, F401
+from salidas import crear_destino  # noqa: E402
+from simulacion import Configuracion, Mockup, guardar  # noqa: E402
+from sincronizacion import reproducir  # noqa: E402
 
 
 class Pruebas(unittest.TestCase):
@@ -37,36 +44,19 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(s['generados'], s['recibidos'] + s['descartados'] + s['pendientes'])
         self.assertLessEqual(s['cola_maxima_subida'], 3)
 
-    def test_reproducibilidad(self):
-        c = Configuracion(payload_bytes=131072, frecuencia=20, mensajes=30)
-        self.assertEqual(Mockup(c).ejecutar(), Mockup(c).ejecutar())
-
-    def test_cola_sin_espera(self):
-        c = Configuracion(payload_bytes=131072, frecuencia=50, mensajes=30, cola_maxima=0)
-        r = Mockup(c).ejecutar()
-        self.assertEqual(r['resumen']['cola_maxima_subida'], 0)
-        self.assertGreater(r['resumen']['descartados'], 0)
-
     def test_entradas_invalidas(self):
         casos = [{'frecuencia': valor} for valor in (0, -1, float('nan'), float('inf'), True)]
         for campo in ('subida_bps', 'bajada_bps', 'propagacion_por_trayecto_s',
                       'jitter_por_trayecto_s', 'broker_s', 'plazo_s'):
             casos.extend({campo: valor} for valor in (float('nan'), float('inf'), -1))
-        casos.extend([{'mensajes': True}, {'mensajes': 0}, {'mensajes': 1.5},
+        casos.extend([{'subida_bps': 0}, {'bajada_bps': 0},
+                      {'mensajes': True}, {'mensajes': 0}, {'mensajes': 1.5},
                       {'payload_bytes': True}, {'payload_bytes': -1}, {'payload_bytes': 268435455},
                       {'cola_maxima': True}, {'cola_maxima': -1}, {'semilla': None},
                       {'jitter_por_trayecto_s': 0.1}, {'tema': ''}, {'tema': None}, {'tema': 'hogar/+'}])
         for cambios in casos:
             with self.subTest(cambios=cambios), self.assertRaises(ValueError):
                 Mockup(replace(Configuracion(), **cambios))
-
-    def test_tamanio_mqtt_y_utf8(self):
-        self.assertEqual(tamanio_publish(131072, 'hogar/orden'), 131089)
-        self.assertEqual(tamanio_publish(2, 'luz/á'), 12)
-        for valor, esperado in ((0, 1), (127, 1), (128, 2), (16383, 2),
-                                (16384, 3), (2097151, 3), (2097152, 4), (268435455, 4)):
-            with self.subTest(valor=valor):
-                self.assertEqual(bytes_remaining_length(valor), esperado)
 
     def test_cuellos_de_botella_independientes(self):
         for cambios, etapa in (({'broker_s': 0.1}, 'broker'), ({'bajada_bps': 1000}, 'bajada')):
@@ -263,6 +253,89 @@ class Pruebas(unittest.TestCase):
             sesion = json.loads((fallo / 'integracion.json').read_text(encoding='utf-8'))
             self.assertEqual(sesion['estado'], 'fallida')
             self.assertEqual(sesion['llamadas_completadas'], 0)
+
+
+class PruebasCasa(unittest.TestCase):
+    def test_cargar_dispositivos_52_actuadores(self):
+        simples, pares = cargar_dispositivos()
+        self.assertEqual(len(simples) + len(pares), 52)
+        self.assertFalse(set(simples) & set(pares))
+        self.assertIn('luz_A', simples)
+        self.assertIn('persiana_A1', pares)
+
+    def test_rafaga_escena_pasan_cola_mas_uno(self):
+        simples, pares = cargar_dispositivos()
+        dispositivos = (*simples, *pares)
+        for cola, esperado in ((10, 11), (25, 26), (51, 52)):
+            with self.subTest(cola=cola):
+                resultado, entregas = simular('escena', dispositivos, semilla=14, cola=cola)
+                resumen = resultado['resumen']
+                self.assertEqual(resumen['generados'], 52)
+                self.assertEqual(resumen['recibidos'], esperado)
+                self.assertEqual(len(entregas), esperado)
+                self.assertEqual(resumen['descartados'], 52 - esperado)
+                descartes = [m for m in resultado['mensajes'] if m['estado'] == 'descartado']
+                self.assertTrue(all(m['descarte_en'] == 'subida' for m in descartes))
+
+    def test_adaptador_casa_simples_y_pares(self):
+        bits = {}
+        actualizaciones = []
+        def obtener(direccion, grupo):
+            bits.setdefault(direccion, SimpleNamespace(Value=False, Name=f'Out {direccion}'))
+            return bits[direccion]
+        memoria = SimpleNamespace(GetBit=obtener, Update=lambda: actualizaciones.append(
+            {d: b.Value for d, b in bits.items()}))
+        adaptador = AdaptadorCasa(memoria, 'Output', {'luz_A': 0}, {'persiana_A1': (1, 2)})
+        adaptador.aplicar(OrdenLuz('luz_A', True))
+        self.assertTrue(bits[0].Value)
+        adaptador.aplicar(OrdenLuz('persiana_A1', True))
+        self.assertTrue(bits[1].Value)
+        self.assertFalse(bits[2].Value)
+        adaptador.aplicar(OrdenLuz('persiana_A1', False))
+        self.assertFalse(bits[1].Value)
+        self.assertTrue(bits[2].Value)
+        adaptador.detener()
+        self.assertFalse(bits[1].Value)
+        self.assertFalse(bits[2].Value)
+        with self.assertRaises(ValueError):
+            adaptador.aplicar(OrdenLuz('inexistente', True))
+
+    def test_orden_persiana_payload_declarado(self):
+        receptor = ReceptorPrueba()
+        config = Configuracion(tipo_payload='orden_persiana', dispositivo='persianas_zona_A',
+                               payload_bytes=65_536, frecuencia=10, mensajes=4,
+                               cola_maxima=0, jitter_por_trayecto_s=0)
+        resultado = Mockup(config, receptor=receptor).ejecutar()
+        self.assertEqual(resultado['resumen']['recibidos'], 4)
+        self.assertEqual([e['estado'] for e in receptor.entregas], [True, False, True, False])
+        for m in resultado['mensajes']:
+            self.assertEqual(m['payload_bytes'], 65_536)
+            self.assertEqual(m['paquete_mqtt_bytes'], tamanio_publish(65_536, config.tema))
+            self.assertEqual(json.loads(m['payload_utf8'])['dispositivo'], 'persianas_zona_A')
+
+
+class PruebasHerramientas(unittest.TestCase):
+    def test_experimentos_medir_metricas(self):
+        resultado = Mockup(Configuracion(payload_bytes=1024, frecuencia=10, mensajes=20,
+                                         jitter_por_trayecto_s=0)).ejecutar()
+        m = medir(resultado['mensajes'])
+        self.assertEqual(m['generados'], 20)
+        self.assertEqual(m['recibidos'], 20)
+        self.assertEqual(m['descartados'], 0)
+        self.assertEqual(m['descarte_pct'], 0)
+        self.assertAlmostEqual(m['latencia_media_ms'], m['p95_ms'])
+        self.assertAlmostEqual(m['jitter_ms'], 0)
+        self.assertGreater(m['throughput_KiB_s'], 0)
+
+    def test_menu_pruebas_catalogo_y_seleccion(self):
+        pruebas = menu_pruebas.catalogo()
+        self.assertEqual(len(pruebas), 19)
+        self.assertEqual(menu_pruebas.analizar_seleccion('todas', len(pruebas)),
+                         list(range(1, len(pruebas) + 1)))
+        self.assertEqual(menu_pruebas.analizar_seleccion('3, 1, 7', len(pruebas)), [3, 1, 7])
+        for mala in ('', '0', '99', 'a,b'):
+            with self.subTest(entrada=mala), self.assertRaises(ValueError):
+                menu_pruebas.analizar_seleccion(mala, len(pruebas))
 
 
 if __name__ == '__main__':

@@ -50,6 +50,8 @@ class ProtocoloLimite(unittest.TestCase):
                 bytes_remaining_length(invalido)
 
     def test_tamanio_publish_en_cada_frontera(self):
+        self.assertEqual(tamanio_publish(131_072, TEMA), 131_089)
+        self.assertEqual(tamanio_publish(2, 'luz/á'), 12)
         t = len(TEMA.encode())
         for restante, bytes_rl in [(127, 1), (128, 2), (16_384, 3), (2_097_152, 4)]:
             with self.subTest(restante=restante):
@@ -177,10 +179,13 @@ class SobrecargaExtrema(unittest.TestCase):
         self.assertGreaterEqual(r['resumen']['recibidos'], 1)
 
     def test_cola_cero_solo_admite_servicio_inmediato(self):
-        r = correr(payload_bytes=2, frecuencia=3000, mensajes=3000, cola_maxima=0)
-        self._invariantes(r, 0)
-        self.assertGreater(r['resumen']['descartados'], 0)
-        self.assertGreater(r['resumen']['recibidos'], 0)
+        for payload, frecuencia, mensajes in ((2, 3000, 3000), (131_072, 50, 30)):
+            with self.subTest(payload=payload):
+                r = correr(payload_bytes=payload, frecuencia=frecuencia,
+                           mensajes=mensajes, cola_maxima=0)
+                self._invariantes(r, 0)
+                self.assertGreater(r['resumen']['descartados'], 0)
+                self.assertGreater(r['resumen']['recibidos'], 0)
 
     def test_cola_enorme_no_descarta_pero_la_latencia_crece(self):
         r = correr(payload_bytes=2, frecuencia=1500, mensajes=3000, cola_maxima=100_000)
@@ -205,16 +210,6 @@ class SobrecargaExtrema(unittest.TestCase):
         self.assertEqual(a['mensajes'], b['mensajes'])
         self.assertNotEqual(a['resumen']['latencia_media_ms'],
                             c['resumen']['latencia_media_ms'])
-
-    def test_parametros_fuera_de_rango_se_rechazan(self):
-        malos = [dict(frecuencia=float('inf')), dict(frecuencia=float('nan')),
-                 dict(frecuencia=0), dict(mensajes=0), dict(cola_maxima=-1),
-                 dict(subida_bps=0), dict(broker_s=-1), dict(plazo_s=-0.1),
-                 dict(jitter_por_trayecto_s=0.05), dict(payload_bytes=-1),
-                 dict(frecuencia=True), dict(mensajes=1.5)]
-        for kw in malos:
-            with self.subTest(**kw), self.assertRaises(ValueError):
-                Configuracion(**kw).validar()
 
 
 def barrido():

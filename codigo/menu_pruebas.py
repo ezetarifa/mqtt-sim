@@ -1,19 +1,15 @@
 """Menú para ejecutar individualmente pruebas teóricas de límites."""
 import sys
 import unittest
- 
-import pruebas_frecuencia_maxima
+
 import pruebas_limite
- 
- 
+
+
 SUITES = (
     ('Límites', pruebas_limite, (
         pruebas_limite.ProtocoloLimite,
         pruebas_limite.CuelloDeBotella,
         pruebas_limite.SobrecargaExtrema,
-    )),
-    ('Linealidad', pruebas_frecuencia_maxima, (
-        pruebas_frecuencia_maxima.FrecuenciaMaxima,
     )),
 )
  
@@ -47,9 +43,7 @@ def mostrar_menu(pruebas):
     inicio = 1
     for nombre, _, clases in SUITES:
         fin = inicio + sum(len(unittest.defaultTestLoader.getTestCaseNames(c)) for c in clases)
-        contexto = {'Límites': 'fronteras MQTT, cuellos de botella y sobrecarga',
-                    'Linealidad': 'frecuencia máxima sin descarte según el tamaño'}[nombre]
-        print(f'\n{nombre} ({contexto})')
+        print(f'\n{nombre} (protocolo MQTT, cuellos de botella y sobrecarga)')
         for numero in range(inicio, fin):
             _, clase, metodo, descripcion = pruebas[numero - 1]
             print(f'  {numero:2}. {clase.__name__}: {descripcion}')
