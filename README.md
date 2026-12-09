@@ -28,7 +28,12 @@ Límites del modelo
 La suite teórica se ejecuta completa con .\05_PROBAR_LIMITE.bat. Para elegir pruebas individuales, ejecutar:
 
 .\07_MENU_PRUEBAS.bat
-El menú asigna números a las pruebas. Introducir un número para una prueba, varios separados por comas para ejecutarlos en ese orden (por ejemplo 3,1,7) o todas para la lista completa. Son 19 pruebas de límites (protocolo MQTT, capacidad de enlaces/broker y sobrecarga). python codigo/pruebas_limite.py --barrido imprime la tabla frecuencia vs. descarte.
+El menú asigna números a las pruebas. Introducir un número para una prueba, varios separados por comas para ejecutarlos en ese orden (por ejemplo 3,1,7) o todas para la lista completa. Son 19 pruebas de límites (protocolo MQTT, capacidad de enlaces/broker y sobrecarga) y 7 de linealidad. python codigo/pruebas_limite.py --barrido imprime la tabla frecuencia vs. descarte.
+
+Frecuencia máxima según el tamaño (inciso 2.3, tabla)
+.\06_FRECUENCIA_MAXIMA.bat
+.\06_FRECUENCIA_MAXIMA.bat --cola 0 --sin-jitter
+Para cada tamaño de payload (2 B a 1 MiB) busca por bisección la mayor frecuencia con 100 % de entrega (0 descartes) y la compara con la capacidad teórica min(1/broker_s, C/(8·S)). Hasta ~1,2 KB de paquete limita el broker (1000 msg/s); por encima limita el enlace y el intervalo mínimo crece linealmente con el tamaño. Guarda frecuencia_maxima.csv y .json en resultados/ejecuciones/frecuencia-maxima-*. Pruebas unitarias: python codigo/pruebas_frecuencia_maxima.py -v.
 
 Pruebas prácticas en Home I/O
 Requisitos comunes: .venv instalado, .local/homeio.json configurado, Home I/O abierto en la misma sesión de Windows y los dispositivos de la zona A en modo External. Cada prueba reproduce en tiempo real (1 s virtual = 1 s real) las entregas calculadas por SimPy y aplica las órdenes con el SDK.
@@ -58,9 +63,9 @@ Para cada tamaño calcula la frecuencia máxima teórica con 100 % de entrega y 
 2.4 Domótica completa (10)
 Escena "llegué a casa": se activa toda la casa en el mismo instante, con una orden por actuador real de Home I/O. Son 52 dispositivos: 25 luces, 13 persianas, 12 calefactores, garaje y portón (configuraciones/casa_dispositivos.json). Todo lo que viaja por la red simulada es una orden a un dispositivo de la casa (codigo/casa.py, pruebas en codigo/pruebas.py).
 
-Pasan Cola + 1 órdenes (1 en servicio + la cola en espera) y el resto se pierde. Con $Cola = 25 (valor del BAT) se activan 26 dispositivos (con 44 identificados: 26 activados y 18 sin activar); con 10 (configuración base) sólo 11 dispositivos; con 51 o más, todos. El orden de emisión se mezcla con la semilla, así que lo que queda sin activar está repartido por la casa. Al final se imprime el estado pedido contra el aplicado.
+Pasan Cola + 1 órdenes (1 en servicio + la cola en espera) y el resto se pierde. Con $Cola = 25 (valor del BAT) se activan 26 dispositivos; con 10 (configuración base) sólo 11 dispositivos; con 51 o más, todos. El orden de emisión se mezcla con la semilla, así que lo que queda sin activar está repartido por la casa. Al final se imprime el estado pedido contra el aplicado.
 
-Las direcciones salen de la documentación oficial de Home I/O. Al arrancar, el script muestra el nombre que el SDK da a cada salida para verificarlas y excluye las que no identifica (en la PC del grupo el SDK no identificó 8 de las 52: luz_B1, luz_C, luz_F1, luz_pileta, luz_jardin, persiana_A4, persiana_F y porton_O, así que la escena usa 44). Para quitar un dispositivo, borrar su línea del JSON o elegir un subconjunto con $Dispositivos. Los pares (persianas, garaje, portón) usan dos salidas: activar (subir/abrir) y desactivar (bajar/cerrar). Sólo hace falta el .local/homeio.json habitual; poner los dispositivos en modo External. Guarda resumen_fases.csv, resumen_flujos.csv y estados_dispositivos.csv en resultados/ejecuciones/casa-homeio-*.
+Las direcciones salen de la documentación oficial de Home I/O. Al arrancar, el script muestra el nombre que el SDK da a cada salida para verificarlas y excluye las que no identifica. Para que identifique las 52 hay que cargar en Home I/O la escena guardada homeio/STR Grupo 6 External.xml (copiarla a la carpeta de partidas guardadas de Home I/O), que deja los 54 dispositivos de la casa en modo External; con otra escena el SDK puede identificar menos (por ejemplo 44). Para quitar un dispositivo, borrar su línea del JSON o elegir un subconjunto con $Dispositivos. Los pares (persianas, garaje, portón) usan dos salidas: activar (subir/abrir) y desactivar (bajar/cerrar). Sólo hace falta el .local/homeio.json habitual; poner los dispositivos en modo External. Guarda resumen_fases.csv, resumen_flujos.csv y estados_dispositivos.csv en resultados/ejecuciones/casa-homeio-*.
 
 Para ensayar 08, 09 o 10 sin Home I/O, cambiar al principio del archivo $receptor = "prueba" (08) o $Receptor = "prueba" (09 y 10): se ejecuta el mismo flujo y los mismos tiempos con el receptor Python.
 
@@ -73,6 +78,7 @@ Estructura
 codigo/           Simulador, receptores, instalación y pruebas
 configuraciones/  Ejemplos de red, orden de luz y SDK
 docs/             Modelo e integración
+homeio/           Escena de Home I/O con los 52 dispositivos en External
 resultados/       Referencia y ejecuciones
 01_...10_*        Comandos de instalación, prueba, ejecución y pruebas en Home I/O
 graficar_07..10*  Gráficos y tablas de resultados en Home I/O (requieren matplotlib)

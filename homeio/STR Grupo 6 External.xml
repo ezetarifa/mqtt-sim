@@ -1,0 +1,533 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<HomeIO Name="STR Grupo 6 External" Year="2026" Month="12" Day="9" Hour="3" Minute="13" Second="37" Version="1.7.2">
+  <Character>
+    <Position X="14.65646" Y="6.25" Z="7.344353" />
+    <EulerXY X="30.00001" Y="0" />
+  </Character>
+  <H_LightSwitch_1 DeviceMode="Wired" />
+  <F_BrightnessSensor DeviceMode="Wired" />
+  <N_Light_2 Intensity="0" DeviceMode="External" />
+  <L_LightSwitchDimmer_1 DeviceMode="Wired" />
+  <N_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </N_RollerShades>
+  <I_LightSwitch_1 DeviceMode="Wired" />
+  <L_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <E_LightSwitch_2 DeviceMode="Wired" />
+  <L_LightSwitch_1 DeviceMode="Wired" />
+  <H_DoorDetector_1 DeviceMode="Wired" />
+  <SmokeManager IsOn="False">
+    <Position X="11.41155" Y="8.029499" Z="15.32341" />
+  </SmokeManager>
+  <G_LightSwitch_1 DeviceMode="Wired" />
+  <DomoticsManager>
+    <SecurityIntrusionScheduleScenario Key="0" Name="" Enabled="False">
+      <ArmingTimeStamp Days="0" Hours="12" Minutes="0" Seconds="0" />
+    </SecurityIntrusionScheduleScenario>
+  </DomoticsManager>
+  <Wind Angle="165" Velocity="20" />
+  <A_LightSwitchDimmer_1 DeviceMode="Wired" />
+  <A_Heater DeviceMode="External" />
+  <G_Light Intensity="0" DeviceMode="External" />
+  <F_Gate State="Stopped" Run="False" Reverse="True" AnimationTime="0" DeviceMode="External" />
+  <H_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <A_InteriorMotionSensor DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <K_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <H_Heater DeviceMode="External" />
+  <E_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </E_RollerShades>
+  <F_Light_1 Intensity="0" DeviceMode="External" />
+  <A_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <F_UpDownSwitch_2 DeviceMode="Wired" />
+  <F_LightSwitch_1 DeviceMode="Wired" />
+  <L_Light Intensity="0" DeviceMode="External" />
+  <N_DoorDetector_2 DeviceMode="Wired" />
+  <H_Window_2 Opened="False">
+    <Position1 X="0.3591884" Y="6.875309" Z="8.559825" />
+    <Position2 X="0.2844233" Y="6.875309" Z="7.226955" />
+    <HandleRotation X="-2.094514E-14" Y="0.7071069" Z="-2.126898E-14" W="0.7071068" />
+  </H_Window_2>
+  <C_Door>
+    <Position X="18.54917" Y="6.497259" Z="11.79129" />
+  </C_Door>
+  <I_Light_1 Intensity="0" DeviceMode="External" />
+  <M_BrightnessSensor DeviceMode="Wired" />
+  <J_DoorDetector_1 DeviceMode="Wired" />
+  <F_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </F_RollerShades>
+  <TimeLocationManager>
+    <DateTime Year="2026" Month="12" Day="9" Hour="13" Minute="22" Second="53" />
+    <Location Latitude="49.25861" Longitude="4.033056" />
+    <DST Value="False" />
+  </TimeLocationManager>
+  <A_DoorDetector_2 DeviceMode="Wired" />
+  <D_Heater DeviceMode="External" />
+  <N_LightSwitchDimmer_1 DeviceMode="Wired" />
+  <J_LightSwitch_2 DeviceMode="Wired" />
+  <M_Light Intensity="0" DeviceMode="External" />
+  <J_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <N_LightSwitchDimmer_2 DeviceMode="Wired" />
+  <I_Door_2>
+    <Position X="3.04862" Y="6.497259" Z="10.64434" />
+  </I_Door_2>
+  <D_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="External" />
+  <A_RollerShades_4 Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </A_RollerShades_4>
+  <Remote DeviceMode="Domotics" />
+  <N_BrightnessSensor DeviceMode="Wired" />
+  <E_LightSwitch_4 DeviceMode="Wired" />
+  <E_DoorDetector_R DeviceMode="Wired" />
+  <A_LightSwitchDimmer_2 DeviceMode="Wired" />
+  <F_UpDownSwitch_1 DeviceMode="Wired" />
+  <M_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </M_RollerShades>
+  <Door-ET-EXT Opened="False">
+    <Position X="-4.351288" Y="5.905" Z="-1.7035" />
+    <Rotation X="0" Y="1" Z="0" W="2.254952E-06" />
+  </Door-ET-EXT>
+  <D_DoorDetector DeviceMode="Wired" />
+  <D_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <J_SmokeDetector DeviceMode="Wired" IsActive="False" ElapsedTime="0" />
+  <J_Heater DeviceMode="External" />
+  <J_UpDownSwitch DeviceMode="Wired" />
+  <G2_Heater DeviceMode="External" />
+  <E_LightSwitchDimmer_2 DeviceMode="Wired" />
+  <H_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </H_RollerShades>
+  <D_Light_1 Intensity="0" DeviceMode="External" />
+  <A_LightSwitchDimmer_3 DeviceMode="Wired" />
+  <N_DoorDetector_1 DeviceMode="Wired" />
+  <G_SmokeDetector DeviceMode="Wired" IsActive="False" ElapsedTime="0" />
+  <E_LightSwitch_1 DeviceMode="Wired" />
+  <N_SmokeDetector DeviceMode="Wired" IsActive="False" ElapsedTime="0" />
+  <G_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <K_Light Intensity="0" DeviceMode="External" />
+  <K_LightSwitchDimmer DeviceMode="Wired" />
+  <A_Window_1 Opened="False">
+    <Position1 X="26.4816" Y="6.875309" Z="7.56625" />
+    <HandleRotation X="-3.208316E-13" Y="0.7071068" Z="3.28368E-13" W="-0.7071068" />
+  </A_Window_1>
+  <M_DoorDetector_1 DeviceMode="Wired" />
+  <I_LightSwitchDimmer DeviceMode="Wired" />
+  <F_LightSwitch_2 DeviceMode="Wired" />
+  <D_Window Opened="False">
+    <Position1 X="16.23617" Y="6.875309" Z="13.29265" />
+    <HandleRotation X="-3.608062E-12" Y="1" Z="1.896814E-13" W="-4.371145E-08" />
+  </D_Window>
+  <A_LightSwitch_1 DeviceMode="Wired" />
+  <C_LightSwitch DeviceMode="Wired" />
+  <N_LightSwitch_2 DeviceMode="Wired" />
+  <G_LightSwitch_5 DeviceMode="Wired" />
+  <G_LightSwitch_4 DeviceMode="Wired" />
+  <E_MotionDetectorExterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <A_RollerShades_3 Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </A_RollerShades_3>
+  <L_Window_2 Opened="False">
+    <Position1 X="0.3591884" Y="6.875309" Z="18.51463" />
+    <Position2 X="0.2844233" Y="6.875309" Z="17.18175" />
+    <HandleRotation X="-6.520139E-13" Y="0.7071069" Z="-6.606887E-13" W="0.7071068" />
+  </L_Window_2>
+  <L_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <E_Door Opened="False">
+    <Position X="11.04755" Y="6.505482" Z="6.518491" />
+    <Rotation X="0" Y="-7.779956E-09" Z="0" W="1" />
+  </E_Door>
+  <O_LightPorch_2 Intensity="0" DeviceMode="External" />
+  <N_Light_3 Intensity="0" DeviceMode="External" />
+  <A_RollerShades_1 Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </A_RollerShades_1>
+  <B_Door_1>
+    <Position X="19.13541" Y="6.497259" Z="8.371794" />
+  </B_Door_1>
+  <E_BrightnessSensor DeviceMode="Wired" />
+  <B_LightSwitch_2 DeviceMode="Wired" />
+  <N_Light_1 Intensity="0" DeviceMode="External" />
+  <H_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <L_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </L_RollerShades>
+  <M_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <H_SmokeDetector DeviceMode="Wired" IsActive="False" ElapsedTime="0" />
+  <H_BrightnessSensor DeviceMode="Wired" />
+  <H_UpDownSwitch DeviceMode="Wired" />
+  <I_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <A_Window_3 Opened="False">
+    <Position1 X="24.95441" Y="6.875309" Z="13.28979" />
+    <HandleRotation X="-2.003067E-12" Y="1" Z="-2.57575E-14" W="-1.629207E-07" />
+  </A_Window_3>
+  <K_InteriorMotionSensor DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <J_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <M_UpDownSwitch DeviceMode="Wired" />
+  <O_LightEntrance Intensity="0" DeviceMode="External" />
+  <N_Heater DeviceMode="External" />
+  <E_LightSwitch_3 DeviceMode="Wired" />
+  <B_Light_2 Intensity="0" DeviceMode="External" />
+  <O_Siren On="False" DeviceMode="Wired" />
+  <E_Heater DeviceMode="External" />
+  <N_LightSwitchDimmer_3 DeviceMode="Wired" />
+  <K_Heater DeviceMode="External" />
+  <G_LightSwitch_2 DeviceMode="Wired" />
+  <N_Window_1 Opened="False">
+    <Position1 X="10.52614" Y="9.75" Z="0.4377136" />
+    <Position2 X="11.58527" Y="9.75" Z="0.3629494" />
+    <HandleRotation X="-1.962874E-13" Y="-1.127987E-13" Z="-2.954879E-08" W="1" />
+  </N_Window_1>
+  <G_UpDownSwitch DeviceMode="Wired" />
+  <I_Light_2 Intensity="0" DeviceMode="External" />
+  <A_LightSwitch_3 DeviceMode="Wired" />
+  <D_Light_2 Intensity="0" DeviceMode="External" />
+  <E_Siren On="False" DeviceMode="Wired" />
+  <A_SmokeDetector DeviceMode="Domotics" IsActive="False" ElapsedTime="0" />
+  <B_LightSwitch_1 DeviceMode="Wired" />
+  <H_DoorDetector_2 DeviceMode="Wired" />
+  <G1_Heater DeviceMode="External" />
+  <K_Window Opened="False">
+    <Position X="3.00485" Y="6.209501" Z="15.37279" />
+    <Rotation X="-1.971041E-14" Y="-1.235123E-15" Z="4.26742E-16" W="1" />
+    <HandleRotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+  </K_Window>
+  <J_LightSwitch_1 DeviceMode="Wired" />
+  <A_LightSwitch_2 DeviceMode="Domotics" />
+  <J_Window_2 Opened="False">
+    <Position1 X="0.3598434" Y="6.875309" Z="13.54159" />
+    <Position2 X="0.2843516" Y="6.875309" Z="12.18869" />
+    <HandleRotation X="-3.973376E-15" Y="0.7071069" Z="-6.681787E-15" W="0.7071068" />
+  </J_Window_2>
+  <A_DoorDetector_1 DeviceMode="Wired" />
+  <O_LightGarden Intensity="0" DeviceMode="External" />
+  <M_DoorDetector_2 DeviceMode="Wired" />
+  <J_LightSwitchDimmer_1 DeviceMode="Wired" />
+  <H_Door Opened="False">
+    <Position X="4.948327" Y="6.496245" Z="9.34269" />
+    <Rotation X="0" Y="0" Z="0" W="1" />
+  </H_Door>
+  <B_InteriorMotionSensor DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <J_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </J_RollerShades>
+  <L_LightSwitchDimmer_2 DeviceMode="Wired" />
+  <L_Heater DeviceMode="External" />
+  <E_UpDownSwitch DeviceMode="Wired" />
+  <J_Door Opened="False">
+    <Position X="4.946204" Y="6.496246" Z="11.40511" />
+    <Rotation X="0" Y="0" Z="0" W="1" />
+  </J_Door>
+  <M_Window_2 Opened="False">
+    <Position1 X="6.705523" Y="6.875309" Z="19.3193" />
+    <Position2 X="5.869395" Y="6.875309" Z="19.39406" />
+    <HandleRotation X="7.74582E-09" Y="1" Z="-3.507738E-14" W="-1.629163E-07" />
+  </M_Window_2>
+  <D_UpDownSwitch DeviceMode="Wired" />
+  <L_LightSwitch_2 DeviceMode="Wired" />
+  <M_Door Opened="False">
+    <Position X="6.554195" Y="6.496245" Z="16.40608" />
+    <Rotation X="0" Y="0" Z="0" W="1" />
+  </M_Door>
+  <N_LightSwitch_1 DeviceMode="Wired" />
+  <O_LightPorch_1 Intensity="0" DeviceMode="External" />
+  <L_DoorDetector_1 DeviceMode="Wired" />
+  <H_LightSwitch_2 DeviceMode="Wired" />
+  <Foundation DeviceMode="Wired" />
+  <E_LightSwitchDimmer_1 DeviceMode="Wired" />
+  <O_LightPool Intensity="0" DeviceMode="External" />
+  <N_LightSwitch_3 DeviceMode="Wired" />
+  <A_Light Intensity="0" DeviceMode="External" />
+  <A_RollerShades_2 Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </A_RollerShades_2>
+  <H_Light Intensity="0" DeviceMode="External" />
+  <B_Door_2>
+    <Position X="19.13541" Y="6.497259" Z="9.366792" />
+  </B_Door_2>
+  <J_DoorDetector_2 DeviceMode="Wired" />
+  <G_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <M_Heater DeviceMode="External" />
+  <A_UpDownSwitch_2 DeviceMode="Wired" />
+  <L_DoorDetector_2 DeviceMode="Wired" />
+  <L_UpDownSwitch DeviceMode="Wired" />
+  <D_BrightnessSensor DeviceMode="Wired" />
+  <K_Door>
+    <Position X="1.115814" Y="6.497259" Z="16.36354" />
+  </K_Door>
+  <O_BrightnessSensor DeviceMode="Wired" />
+  <E_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <E_LightSwitch_5 DeviceMode="Wired" />
+  <N_UpDownSwitch DeviceMode="Wired" />
+  <J_Light Intensity="0" DeviceMode="External" />
+  <A_BrightnessSensor DeviceMode="Wired" />
+  <I_Door_1>
+    <Position X="4.302496" Y="6.497259" Z="10.64434" />
+  </I_Door_1>
+  <B_Light_1 Intensity="0" DeviceMode="External" />
+  <I_Heater DeviceMode="External" />
+  <G_LightSwitch_3 DeviceMode="Wired" />
+  <L_Door Opened="False">
+    <Position X="4.499205" Y="6.496245" Z="16.40511" />
+    <Rotation X="0" Y="0" Z="0" W="1" />
+  </L_Door>
+  <O_Gate State="Closed" Run="False" Reverse="True" AnimationTime="0" DeviceMode="External" />
+  <F_Door Opened="False">
+    <Position X="8.563552" Y="6.505482" Z="6.518499" />
+    <Rotation X="0" Y="0" Z="0" W="1" />
+  </F_Door>
+  <D_LightSwitchDimmer_1 DeviceMode="Wired" />
+  <N_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <E_Light Intensity="0" DeviceMode="External" />
+  <N_Thermostat Eco="291.15" Confort="293.15" Mode="Off" DeviceMode="Wired" />
+  <M_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <F_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <C_Light Intensity="0" DeviceMode="External" />
+  <L_SmokeDetector DeviceMode="Wired" IsActive="False" ElapsedTime="0" />
+  <A_UpDownSwitch_1 DeviceMode="Wired" />
+  <E_MotionDetectorInterior DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <G_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </G_RollerShades>
+  <E_DoorDetector_L DeviceMode="Wired" />
+  <Sky Cloudiness="0.01" />
+  <H_LightSwitchDimmer_1 DeviceMode="Wired" />
+  <D_RollerShades Open="False" Close="False" AnimationTime="0" CurrentSpeed="0" DeviceMode="External">
+    <TextureScale X="1" Y="1" />
+  </D_RollerShades>
+  <L_BrightnessSensor DeviceMode="Wired" />
+  <I_InteriorMotionSensor DeviceMode="Wired" IsOn="False" ElapsedTime="0" />
+  <D_LightSwitchDimmer_2 DeviceMode="Wired" />
+  <F_Light_2 Intensity="0" DeviceMode="External" />
+  <E_AlarmKeyPad State="Disarmed" DeviceMode="Wired" />
+  <M_LightSwitch DeviceMode="Wired" />
+  <J_BrightnessSensor DeviceMode="Wired" />
+  <Statistics CurrentHourEnergyConsumption="40758.59" CurrentDayEnergyConsumption="589345.3" CurrentWeekEnergyConsumption="589345.3" CurrentMonthEnergyConsumption="589345.3" LastHourEnergyConsumption="102192.1" LastDayEnergyConsumption="0" LastWeekEnergyConsumption="0" LastMonthEnergyConsumption="0">
+    <Last24Hours>
+      <Hour Index="0" Value="0" />
+      <Hour Index="1" Value="0" />
+      <Hour Index="2" Value="0" />
+      <Hour Index="3" Value="0" />
+      <Hour Index="4" Value="0.02557747" />
+      <Hour Index="5" Value="0.0169871" />
+      <Hour Index="6" Value="0" />
+      <Hour Index="7" Value="0" />
+      <Hour Index="8" Value="0" />
+      <Hour Index="9" Value="0" />
+      <Hour Index="10" Value="0.02368932" />
+      <Hour Index="11" Value="0.02931208" />
+      <Hour Index="12" Value="0.02843646" />
+      <Hour Index="13" Value="0.0283867" />
+      <Hour Index="14" Value="0" />
+      <Hour Index="15" Value="0" />
+      <Hour Index="16" Value="0" />
+      <Hour Index="17" Value="0" />
+      <Hour Index="18" Value="0" />
+      <Hour Index="19" Value="0" />
+      <Hour Index="20" Value="0" />
+      <Hour Index="21" Value="0" />
+      <Hour Index="22" Value="0" />
+      <Hour Index="23" Value="0" />
+      <Hour Index="24" Value="0" />
+    </Last24Hours>
+  </Statistics>
+  <HeatSolver Name="HeatSolver" AtmosphericPressure="0" RelativeHumidity="0.850000023841858" MinAirTemperature="283.149993896484" MaxAirTemperature="291.149993896484" AirTemperature="290.880390167236" DewPointTemperature="288.272073623003" VaporPressure="2029.16446325611" SkyTemperature="289.917424454219">
+    <HeatBlocks>
+      <HeatBlock Key="0" Temperature="291.572580701553" HeatFlow="0.152667444111706" />
+      <HeatBlock Key="1" Temperature="291.721569628336" HeatFlow="-0.0033621749152889" />
+      <HeatBlock Key="2" Temperature="291.471095728571" HeatFlow="3.56097287704325" />
+      <HeatBlock Key="3" Temperature="291.680308896067" HeatFlow="-1.59077172637605" />
+      <HeatBlock Key="4" Temperature="291.523928296945" HeatFlow="36.504681524988" />
+      <HeatBlock Key="5" Temperature="291.644863680307" HeatFlow="37.0100317353505" />
+      <HeatBlock Key="6" Temperature="292.301606023195" HeatFlow="0.526378196240492" />
+      <HeatBlock Key="7" Temperature="292.191401749899" HeatFlow="15.9387643190786" />
+      <HeatBlock Key="8" Temperature="291.825357678202" HeatFlow="-1.24175925859593" />
+      <HeatBlock Key="9" Temperature="291.435895417015" HeatFlow="1.71363798187587" />
+      <HeatBlock Key="10" Temperature="291.62033418225" HeatFlow="-68.8116095584112" />
+      <HeatBlock Key="11" Temperature="291.6011125175" HeatFlow="0.738589719301907" />
+      <HeatBlock Key="12" Temperature="291.591593060711" HeatFlow="3.20252447124231" />
+      <HeatBlock Key="13" Temperature="291.410415579893" HeatFlow="7.43905301960898" />
+      <HeatBlock Key="14" Temperature="291.406416463163" HeatFlow="0.158712034488473" />
+      <HeatBlock Key="15" Temperature="291.405191062331" HeatFlow="0.102471167763207" />
+      <HeatBlock Key="16" Temperature="291.493718445428" HeatFlow="-4.44495829869947" />
+      <HeatBlock Key="17" Temperature="291.306512477715" HeatFlow="2.13190827622385" />
+      <HeatBlock Key="18" Temperature="291.516367834261" HeatFlow="24.273659146614" />
+      <HeatBlock Key="19" Temperature="291.214184168681" HeatFlow="16.0464598335757" />
+      <HeatBlock Key="20" Temperature="292.161043424698" HeatFlow="10.9409292673629" />
+      <HeatBlock Key="21" Temperature="291.256839058234" HeatFlow="4.75751300248728" />
+      <HeatBlock Key="22" Temperature="291.334731159191" HeatFlow="4.05537008690181" />
+      <HeatBlock Key="23" Temperature="291.284450759297" HeatFlow="14.821942494957" />
+      <HeatBlock Key="24" Temperature="291.570666796326" HeatFlow="0.947284111329124" />
+      <HeatBlock Key="25" Temperature="291.409759253125" HeatFlow="6.711508745583" />
+      <HeatBlock Key="26" Temperature="290.983283492046" HeatFlow="24.6432714365432" />
+      <HeatBlock Key="27" Temperature="291.520294674147" HeatFlow="108.867147982337" />
+      <HeatBlock Key="28" Temperature="292.210344788783" HeatFlow="30.6166834036595" />
+      <HeatBlock Key="29" Temperature="291.598647285076" HeatFlow="-0.349064485317252" />
+      <HeatBlock Key="30" Temperature="291.524932375324" HeatFlow="21.3819471239626" />
+      <HeatBlock Key="31" Temperature="291.377428435982" HeatFlow="17.3346019921179" />
+      <HeatBlock Key="32" Temperature="291.384185695442" HeatFlow="14.1876983369237" />
+      <HeatBlock Key="33" Temperature="291.377601967436" HeatFlow="0.784673749979554" />
+      <HeatBlock Key="34" Temperature="291.309706555398" HeatFlow="6.73182634036258" />
+      <HeatBlock Key="35" Temperature="290.902675622194" HeatFlow="23.4543745969977" />
+      <HeatBlock Key="36" Temperature="292.109579829247" HeatFlow="26.8824466988174" />
+      <HeatBlock Key="37" Temperature="291.360261446055" HeatFlow="116.869591753335" />
+      <HeatBlock Key="38" Temperature="291.391537143892" HeatFlow="-0.728744133041719" />
+      <HeatBlock Key="39" Temperature="290.943955537585" HeatFlow="37.9200459574458" />
+      <HeatBlock Key="40" Temperature="291.45783248249" HeatFlow="10.3898259476122" />
+      <HeatBlock Key="41" Temperature="291.289196828923" HeatFlow="19.6526852621474" />
+      <HeatBlock Key="42" Temperature="291.350727533806" HeatFlow="10.213435086999" />
+      <HeatBlock Key="43" Temperature="291.924007750708" HeatFlow="18.5704048246997" />
+      <HeatBlock Key="44" Temperature="291.343836201619" HeatFlow="-2.46652026034819" />
+      <HeatBlock Key="45" Temperature="291.712264265401" HeatFlow="330.826862879388" />
+      <HeatBlock Key="46" Temperature="291.028481600834" HeatFlow="57.2389013481808" />
+      <HeatBlock Key="47" Temperature="291.967915217999" HeatFlow="-193.789442539838" />
+      <HeatBlock Key="48" Temperature="291.363567601192" HeatFlow="440.939550796091" />
+      <HeatBlock Key="49" Temperature="291.235976991967" HeatFlow="18.8207072000793" />
+      <HeatBlock Key="50" Temperature="291.468379670265" HeatFlow="164.329905076724" />
+      <HeatBlock Key="51" Temperature="294.797258390991" HeatFlow="64.0287417111751" />
+      <HeatBlock Key="52" Temperature="294.844902911512" HeatFlow="108.332723440386" />
+      <HeatBlock Key="53" Temperature="290.985855107627" HeatFlow="181.995744771672" />
+      <HeatBlock Key="54" Temperature="291.554639333798" HeatFlow="381.976309615611" />
+      <HeatBlock Key="55" Temperature="290.922473538269" HeatFlow="28.7445278628674" />
+      <HeatBlock Key="56" Temperature="291.671928505296" HeatFlow="0.0792255286168201" />
+      <HeatBlock Key="57" Temperature="290.646143318064" HeatFlow="42.5444939924408" />
+      <HeatBlock Key="58" Temperature="291.552591823186" HeatFlow="40.340333278521" />
+      <HeatBlock Key="59" Temperature="292.25202257115" HeatFlow="4.20409693993802" />
+      <HeatBlock Key="60" Temperature="291.69776866347" HeatFlow="-0.245459730967663" />
+      <HeatBlock Key="61" Temperature="291.576771622564" HeatFlow="-61.4700319818974" />
+      <HeatBlock Key="62" Temperature="291.159309588845" HeatFlow="3.41955481965726" />
+      <HeatBlock Key="63" Temperature="291.457059446451" HeatFlow="12.9152636482101" />
+      <HeatBlock Key="64" Temperature="291.468883697977" HeatFlow="-50.8063221631179" />
+      <HeatBlock Key="65" Temperature="292.306243141394" HeatFlow="2.22054708760638" />
+      <HeatBlock Key="66" Temperature="291.081823373487" HeatFlow="68.7592541121663" />
+      <HeatBlock Key="67" Temperature="291.646627365264" HeatFlow="16.9817570429457" />
+      <HeatBlock Key="68" Temperature="291.513806831413" HeatFlow="19.5677781881098" />
+      <HeatBlock Key="69" Temperature="291.64864364948" HeatFlow="196.479560768983" />
+      <HeatBlock Key="70" Temperature="292.643403252324" HeatFlow="74.8310865157691" />
+      <HeatBlock Key="71" Temperature="291.7227565141" HeatFlow="6.08313584948915" />
+      <HeatBlock Key="72" Temperature="295.012662300869" HeatFlow="102.112178444277" />
+      <HeatBlock Key="73" Temperature="291.762721868918" HeatFlow="42.2366423932459" />
+      <HeatBlock Key="74" Temperature="291.593842566651" HeatFlow="6.01290044025509" />
+      <HeatBlock Key="75" Temperature="291.72781864394" HeatFlow="23.4844621826492" />
+      <HeatBlock Key="76" Temperature="291.641958460085" HeatFlow="2.50078386847807" />
+      <HeatBlock Key="77" Temperature="291.679260256716" HeatFlow="1.15242205445417" />
+      <HeatBlock Key="78" Temperature="292.474754397255" HeatFlow="44.0734761385071" />
+      <HeatBlock Key="79" Temperature="291.403481603813" HeatFlow="59.8462559672384" />
+      <HeatBlock Key="80" Temperature="291.363534760946" HeatFlow="11.0394099830056" />
+      <HeatBlock Key="81" Temperature="291.396723846835" HeatFlow="58.7412169259188" />
+      <HeatBlock Key="82" Temperature="291.48436845289" HeatFlow="2.34127574079733" />
+      <HeatBlock Key="83" Temperature="291.882613308196" HeatFlow="289.048648453625" />
+      <HeatBlock Key="84" Temperature="291.402026655368" HeatFlow="7.6407494354099" />
+      <HeatBlock Key="85" Temperature="291.23873279748" HeatFlow="6.10579400808396" />
+      <HeatBlock Key="86" Temperature="291.49289298492" HeatFlow="1.25707882977877" />
+      <HeatBlock Key="87" Temperature="291.81198486471" HeatFlow="4.23948786385687" />
+      <HeatBlock Key="88" Temperature="291.388373315042" HeatFlow="-1.32663013996797" />
+      <HeatBlock Key="89" Temperature="291.504407488401" HeatFlow="0.60650179129148" />
+      <HeatBlock Key="90" Temperature="291.446838187751" HeatFlow="0.103206018690014" />
+      <HeatBlock Key="91" Temperature="291.40638560622" HeatFlow="-0.869888412544734" />
+      <HeatBlock Key="92" Temperature="292.122300720882" HeatFlow="21.5114797144474" />
+      <HeatBlock Key="93" Temperature="292.152375838265" HeatFlow="21.0081309981777" />
+      <HeatBlock Key="94" Temperature="292.514697164262" HeatFlow="9.55649677563176" />
+      <HeatBlock Key="95" Temperature="291.34643282483" HeatFlow="43.1288582259011" />
+      <HeatBlock Key="96" Temperature="292.151504153029" HeatFlow="27.9378177516488" />
+      <HeatBlock Key="97" Temperature="291.337647779876" HeatFlow="36.1662905972915" />
+      <HeatBlock Key="98" Temperature="291.341700973411" HeatFlow="27.006311858394" />
+      <HeatBlock Key="99" Temperature="291.363401202473" HeatFlow="67.2655566779757" />
+      <HeatBlock Key="100" Temperature="292.151191079403" HeatFlow="38.4851109324845" />
+      <HeatBlock Key="101" Temperature="291.347787645763" HeatFlow="24.2520813772155" />
+      <HeatBlock Key="102" Temperature="291.372313014674" HeatFlow="1.12776617016861" />
+      <HeatBlock Key="103" Temperature="291.359776027954" HeatFlow="0.711938288310813" />
+      <HeatBlock Key="104" Temperature="291.500797209676" HeatFlow="177.811354690816" />
+      <HeatBlock Key="105" Temperature="294.331593525623" HeatFlow="29.0342071565211" />
+      <HeatBlock Key="106" Temperature="290.933177516478" HeatFlow="47.215613007692" />
+      <HeatBlock Key="107" Temperature="290.891086129832" HeatFlow="178.629254519388" />
+      <HeatBlock Key="108" Temperature="291.392021088338" HeatFlow="-12.648953791749" />
+      <HeatBlock Key="109" Temperature="291.296986646166" HeatFlow="306.276002621521" />
+      <HeatBlock Key="110" Temperature="291.823973502711" HeatFlow="139.780336583745" />
+      <HeatBlock Key="111" Temperature="291.22810823001" HeatFlow="1.99776693177484" />
+      <HeatBlock Key="112" Temperature="290.883829732472" HeatFlow="61.8987222179572" />
+      <HeatBlock Key="113" Temperature="291.265790623551" HeatFlow="159.38753772349" />
+      <HeatBlock Key="114" Temperature="291.278462115951" HeatFlow="-1.72951096921417" />
+      <HeatBlock Key="115" Temperature="291.332903871819" HeatFlow="-0.0821645011044123" />
+      <HeatBlock Key="116" Temperature="291.271877759572" HeatFlow="-7.21880074980059" />
+      <HeatBlock Key="117" Temperature="291.808965562518" HeatFlow="157.175588375776" />
+      <HeatBlock Key="118" Temperature="292.309288068597" HeatFlow="3.78686775839512" />
+      <HeatBlock Key="119" Temperature="291.730947772752" HeatFlow="12.1216488907937" />
+      <HeatBlock Key="120" Temperature="291.218301298684" HeatFlow="95.4632297543877" />
+      <HeatBlock Key="121" Temperature="290.754700370025" HeatFlow="80.3977788411227" />
+      <HeatBlock Key="122" Temperature="291.259944402791" HeatFlow="31.4360162124232" />
+      <HeatBlock Key="123" Temperature="291.213479312478" HeatFlow="15.9475187398432" />
+      <HeatBlock Key="124" Temperature="291.732753427103" HeatFlow="3.53323460738796" />
+      <HeatBlock Key="125" Temperature="291.15792047745" HeatFlow="1.29712359315307" />
+      <HeatBlock Key="126" Temperature="290.847188830073" HeatFlow="22.5089705602274" />
+      <HeatBlock Key="127" Temperature="290.840308356136" HeatFlow="76.5619819890751" />
+      <HeatBlock Key="128" Temperature="293.430775880885" HeatFlow="35.8153160482228" />
+      <HeatBlock Key="129" Temperature="291.223231572122" HeatFlow="361.038264579315" />
+      <HeatBlock Key="130" Temperature="291.236831122821" HeatFlow="157.071075513954" />
+      <HeatBlock Key="131" Temperature="290.737269298261" HeatFlow="302.384729563041" />
+      <HeatBlock Key="132" Temperature="291.313261569355" HeatFlow="-8.04607232720519" />
+      <HeatBlock Key="133" Temperature="291.481400171972" HeatFlow="-1.1653375401598" />
+      <HeatBlock Key="134" Temperature="291.166570408594" HeatFlow="85.4118582141632" />
+      <HeatBlock Key="135" Temperature="290.923193812015" HeatFlow="7.88397196268256" />
+      <HeatBlock Key="136" Temperature="291.4107930185" HeatFlow="-6.70243332067522" />
+      <HeatBlock Key="137" Temperature="291.301133633338" HeatFlow="327.041157046384" />
+      <HeatBlock Key="138" Temperature="291.26179064567" HeatFlow="0.33263804082797" />
+      <HeatBlock Key="139" Temperature="291.288872266746" HeatFlow="-20.2837415130636" />
+      <HeatBlock Key="140" Temperature="290.902091625112" HeatFlow="23.0309356317601" />
+      <HeatBlock Key="141" Temperature="291.289692904347" HeatFlow="171.75230592503" />
+      <HeatBlock Key="142" Temperature="291.834337983883" HeatFlow="98.8451949377857" />
+      <HeatBlock Key="143" Temperature="291.476832068796" HeatFlow="-9.34354564742498" />
+      <HeatBlock Key="144" Temperature="291.796569501046" HeatFlow="132.802638202167" />
+      <HeatBlock Key="145" Temperature="291.925529896919" HeatFlow="230.726625211078" />
+      <HeatBlock Key="146" Temperature="290.730515734689" HeatFlow="53.6265074990331" />
+      <HeatBlock Key="147" Temperature="291.181513129316" HeatFlow="4.62548661029819" />
+      <HeatBlock Key="148" Temperature="291.032999948954" HeatFlow="16.8785439104248" />
+      <HeatBlock Key="149" Temperature="290.998949899028" HeatFlow="36.5091209339557" />
+      <HeatBlock Key="150" Temperature="291.707731271377" HeatFlow="834.479857792876" />
+      <HeatBlock Key="151" Temperature="294.782776986201" HeatFlow="148.382112081213" />
+      <HeatBlock Key="152" Temperature="291.607982372401" HeatFlow="-148.379805410805" />
+      <HeatBlock Key="153" Temperature="291.445161204623" HeatFlow="617.019935300358" />
+      <HeatBlock Key="154" Temperature="291.441305856785" HeatFlow="-173.168041065703" />
+      <HeatBlock Key="155" Temperature="291.344448949999" HeatFlow="0.346343554303101" />
+      <HeatBlock Key="156" Temperature="291.227141845031" HeatFlow="7.19496052539614" />
+      <HeatBlock Key="157" Temperature="291.428144381432" HeatFlow="25.048957524643" />
+      <HeatBlock Key="158" Temperature="291.164783494267" HeatFlow="14.9785092078768" />
+      <HeatBlock Key="159" Temperature="291.229885393399" HeatFlow="9.06164013663517" />
+      <HeatBlock Key="160" Temperature="291.19083772753" HeatFlow="16.0077721419561" />
+      <HeatBlock Key="161" Temperature="292.127710122484" HeatFlow="12.5587750685601" />
+      <HeatBlock Key="162" Temperature="291.256828940411" HeatFlow="12.1275900761475" />
+      <HeatBlock Key="163" Temperature="293.105829892508" HeatFlow="-19109.1140263491" />
+      <HeatBlock Key="164" Temperature="292.888370444056" HeatFlow="-15351.3054177027" />
+      <HeatBlock Key="165" Temperature="292.662954299125" HeatFlow="32026.5050220478" />
+      <HeatBlock Key="166" Temperature="293.149993896484" HeatFlow="0" />
+      <HeatBlockAir Key="0" Temperature="291.572580701553" AirPressure="102530.338458997" HeatFlow="0.152667444111706" />
+      <HeatBlockAir Key="1" Temperature="291.721569628336" AirPressure="102582.729822591" HeatFlow="-0.0033621749152889" />
+      <HeatBlockAir Key="14" Temperature="291.406416463163" AirPressure="102471.907465379" HeatFlow="0.158712034488473" />
+      <HeatBlockAir Key="15" Temperature="291.405191062331" AirPressure="102471.47655805" HeatFlow="0.102471167763207" />
+      <HeatBlockAir Key="24" Temperature="291.570666796326" AirPressure="102529.665441837" HeatFlow="0.947284111329124" />
+      <HeatBlockAir Key="33" Temperature="291.377601967436" AirPressure="102461.774962548" HeatFlow="0.784673749979554" />
+      <HeatBlockAir Key="43" Temperature="291.924007750708" AirPressure="102653.916428098" HeatFlow="18.5704048246997" />
+      <HeatBlockAir Key="44" Temperature="291.343836201619" AirPressure="102449.900682107" HeatFlow="-2.46652026034819" />
+      <HeatBlockAir Key="56" Temperature="291.671928505296" AirPressure="102565.27371909" HeatFlow="0.0792255286168201" />
+      <HeatBlockAir Key="65" Temperature="292.306243141394" AirPressure="102788.327938313" HeatFlow="2.22054708760638" />
+      <HeatBlockAir Key="77" Temperature="291.679260256716" AirPressure="102567.851900334" HeatFlow="1.15242205445417" />
+      <HeatBlockAir Key="86" Temperature="291.49289298492" AirPressure="102502.316650832" HeatFlow="1.25707882977877" />
+      <HeatBlockAir Key="87" Temperature="291.81198486471" AirPressure="102614.525337023" HeatFlow="4.23948786385687" />
+      <HeatBlockAir Key="88" Temperature="291.388373315042" AirPressure="102465.562567979" HeatFlow="-1.32663013996797" />
+      <HeatBlockAir Key="89" Temperature="291.504407488401" AirPressure="102506.365790974" HeatFlow="0.60650179129148" />
+      <HeatBlockAir Key="90" Temperature="291.446838187751" AirPressure="102486.121299932" HeatFlow="0.103206018690014" />
+      <HeatBlockAir Key="91" Temperature="291.40638560622" AirPressure="102471.896435998" HeatFlow="-0.869888412544734" />
+      <HeatBlockAir Key="108" Temperature="291.392021088338" AirPressure="102466.845387391" HeatFlow="-12.648953791749" />
+      <HeatBlockAir Key="114" Temperature="291.278462115951" AirPressure="102426.9127022" HeatFlow="-1.72951096921417" />
+      <HeatBlockAir Key="115" Temperature="291.332903871819" AirPressure="102446.057057214" HeatFlow="-0.0821645011044123" />
+      <HeatBlockAir Key="116" Temperature="291.271877759572" AirPressure="102424.597461905" HeatFlow="-7.21880074980059" />
+      <HeatBlockAir Key="132" Temperature="291.313261569355" AirPressure="102439.14949173" HeatFlow="-8.04607232720519" />
+      <HeatBlockAir Key="133" Temperature="291.481400171972" AirPressure="102498.275026213" HeatFlow="-1.1653375401598" />
+      <HeatBlockAir Key="142" Temperature="291.834337983883" AirPressure="102622.384679849" HeatFlow="98.8451949377857" />
+      <HeatBlockAir Key="143" Temperature="291.476832068796" AirPressure="102496.668692731" HeatFlow="-9.34354564742498" />
+      <HeatBlockAir Key="155" Temperature="291.344448949999" AirPressure="102450.116835812" HeatFlow="0.346343554303101" />
+    </HeatBlocks>
+  </HeatSolver>
+  <PasswordManager Password="" DeviceModeLocked="False" DateLocked="False" LocationLocked="False" TimeSliderLocked="False" WeatherLocked="False" />
+</HomeIO>
