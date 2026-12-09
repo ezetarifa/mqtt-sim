@@ -1,19 +1,23 @@
 """Menú para ejecutar individualmente pruebas teóricas de límites."""
 import sys
 import unittest
-
+ 
+import pruebas_frecuencia_maxima
 import pruebas_limite
-
-
+ 
+ 
 SUITES = (
     ('Límites', pruebas_limite, (
         pruebas_limite.ProtocoloLimite,
         pruebas_limite.CuelloDeBotella,
         pruebas_limite.SobrecargaExtrema,
     )),
+    ('Linealidad', pruebas_frecuencia_maxima, (
+        pruebas_frecuencia_maxima.FrecuenciaMaxima,
+    )),
 )
-
-
+ 
+ 
 def catalogo():
     pruebas = []
     for suite, _, clases in SUITES:
@@ -22,8 +26,8 @@ def catalogo():
                 descripcion = metodo.removeprefix('test_').replace('_', ' ')
                 pruebas.append((suite, clase, metodo, descripcion))
     return pruebas
-
-
+ 
+ 
 def analizar_seleccion(texto, cantidad):
     texto = texto.strip().lower()
     if texto in ('todas', 'todos', 'all'):
@@ -37,20 +41,21 @@ def analizar_seleccion(texto, cantidad):
     if any(numero < 1 or numero > cantidad for numero in numeros):
         raise ValueError(f'Cada número debe estar entre 1 y {cantidad}')
     return numeros
-
-
+ 
+ 
 def mostrar_menu(pruebas):
     inicio = 1
     for nombre, _, clases in SUITES:
         fin = inicio + sum(len(unittest.defaultTestLoader.getTestCaseNames(c)) for c in clases)
-        contexto = 'fronteras MQTT, cuellos de botella y sobrecarga'
+        contexto = {'Límites': 'fronteras MQTT, cuellos de botella y sobrecarga',
+                    'Linealidad': 'frecuencia máxima sin descarte según el tamaño'}[nombre]
         print(f'\n{nombre} ({contexto})')
         for numero in range(inicio, fin):
             _, clase, metodo, descripcion = pruebas[numero - 1]
             print(f'  {numero:2}. {clase.__name__}: {descripcion}')
         inicio = fin
-
-
+ 
+ 
 def main():
     pruebas = catalogo()
     mostrar_menu(pruebas)
@@ -69,7 +74,7 @@ def main():
             break
         except ValueError as error:
             print(f'Selección inválida: {error}')
-
+ 
     correctas = 0
     fallidas = 0
     for numero in seleccion:
@@ -80,10 +85,11 @@ def main():
             correctas += 1
         else:
             fallidas += 1
-
+ 
     print(f'\nResumen: {correctas} correctas, {fallidas} fallidas.')
     return 1 if fallidas else 0
-
-
+ 
+ 
 if __name__ == '__main__':
     raise SystemExit(main())
+ 

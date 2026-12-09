@@ -1,0 +1,104 @@
+{
+  "_nota": "Salidas booleanas (Output Bool) de Home I/O segun docs.realgames.co/homeio/en/memory-addresses/. 'simples': alias -> direccion (true = encender). 'pares': alias -> [direccion activar, direccion desactivar] (subir/bajar, abrir/cerrar). El script imprime el nombre que da el SDK para verificarlas. Para quitar un dispositivo, borrar su linea. Sirenas (58 y 192) excluidas a proposito.",
+  "simples": {
+    "luz_A": 0,
+    "luz_B1": 19,
+    "luz_B2": 20,
+    "luz_C": 30,
+    "luz_D1": 40,
+    "luz_D2": 41,
+    "luz_E": 54,
+    "luz_F1": 68,
+    "luz_F2": 69,
+    "luz_G": 83,
+    "luz_H": 97,
+    "luz_I1": 110,
+    "luz_I2": 111,
+    "luz_J": 122,
+    "luz_K": 135,
+    "luz_L": 146,
+    "luz_M": 159,
+    "luz_N1": 172,
+    "luz_N2": 173,
+    "luz_N3": 174,
+    "luz_porche1": 187,
+    "luz_porche2": 188,
+    "luz_pileta": 189,
+    "luz_jardin": 190,
+    "luz_entrada": 191,
+    "calefactor_A": 9,
+    "calefactor_D": 44,
+    "calefactor_E": 57,
+    "calefactor_G1": 86,
+    "calefactor_G2": 87,
+    "calefactor_H": 100,
+    "calefactor_I": 112,
+    "calefactor_J": 125,
+    "calefactor_K": 136,
+    "calefactor_L": 149,
+    "calefactor_M": 162,
+    "calefactor_N": 177
+  },
+  "pares": {
+    "persiana_A1": [
+      1,
+      2
+    ],
+    "persiana_A2": [
+      3,
+      4
+    ],
+    "persiana_A3": [
+      5,
+      6
+    ],
+    "persiana_A4": [
+      7,
+      8
+    ],
+    "persiana_D": [
+      42,
+      43
+    ],
+    "persiana_E": [
+      55,
+      56
+    ],
+    "persiana_F": [
+      70,
+      71
+    ],
+    "persiana_G": [
+      84,
+      85
+    ],
+    "persiana_H": [
+      98,
+      99
+    ],
+    "persiana_J": [
+      123,
+      124
+    ],
+    "persiana_L": [
+      147,
+      148
+    ],
+    "persiana_M": [
+      160,
+      161
+    ],
+    "persiana_N": [
+      175,
+      176
+    ],
+    "garaje_F": [
+      72,
+      73
+    ],
+    "porton_O": [
+      193,
+      194
+    ]
+  }
+}
